@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, ExternalLink } from "lucide-react";
 import { EXTRA_SERVICES } from "@/lib/lexia-services";
 import { getModule, getSource } from "@/lib/lexia-data";
+import { SERVICE_PHOTO_MAP } from "@/lib/lexia-media";
 import { SectionTitle } from "./shared";
 import { Button } from "@/components/ui/button";
 import { ModuleDemo } from "./demos";
@@ -11,12 +12,18 @@ export function ServicePage({ slug }: { slug: string }) {
   const [selected, setSelected] = useState<number | undefined>(service?.modules[0]);
   if (!service) return null;
   const source = getSource(service.source);
+  const photo = SERVICE_PHOTO_MAP[service.slug];
   return (
     <section className="py-6">
-      <SectionTitle kicker="www.lexiapy.com" title={service.title} sub={service.description} />
+      <SectionTitle
+        kicker="www.lexiapy.com"
+        title={service.title}
+        sub={service.description}
+        {...(photo ? { photo } : {})}
+      />
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <div>
-          <h2 className="font-display text-xl font-bold text-navy">Funciones y servicios</h2>
+        <div className="card p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-semibold text-navy">Funciones y servicios</h2>
           <ul className="mt-4 space-y-3">
             {service.functions.map((f) => (
               <li key={f} className="flex gap-2 text-sm">
@@ -26,8 +33,8 @@ export function ServicePage({ slug }: { slug: string }) {
             ))}
           </ul>
         </div>
-        <div className="border-l-2 border-gold pl-5">
-          <h2 className="font-bold">Normativa paraguaya</h2>
+        <div className="card border-l-2 border-l-silver p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-semibold text-navy">Normativa paraguaya</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {service.legal}. Su aplicación y vigencia requieren verificar el texto oficial y la
             revisión del profesional.

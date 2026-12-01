@@ -22,14 +22,15 @@ function Calculadoras() {
         kicker="Calculadoras"
         title="Calcula en vivo, con fundamento y fuente"
         sub="Honorarios, liquidación laboral, intereses ejecutivos y multas MTESS. Cada resultado muestra el artículo aplicable."
+        photo="sala"
       />
       <div className="mt-6 space-y-5">
         <HonorariosDemo />
         <EjecutivosDemo />
         <ComplianceDemo />
       </div>
-      <section className="mt-8 border-t pt-5">
-        <h2 className="font-display text-xl font-bold text-navy">Cálculos y PDF LEX IA</h2>
+      <section className="card mt-8 p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-semibold text-navy">Cálculos y PDF LEX IA</h2>
         <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
           {EXTRA_CALCULATORS.map((c) => (
             <li key={c}>• {c}</li>

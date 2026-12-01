@@ -26,6 +26,7 @@ function Vigilancia() {
         kicker="Vigilancia CSJ"
         title="Tus expedientes, vigilados tres veces al día"
         sub="Monitoreo 7:01, 9:30 y 13:01. Prueba 14 días hasta 10 expedientes."
+        photo="distrito"
       />
       <div className="mt-6">
         <VigilanciaDemo />

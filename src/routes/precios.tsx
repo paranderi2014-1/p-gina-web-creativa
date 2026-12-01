@@ -22,13 +22,14 @@ function Precios() {
         kicker="Precios en guaraníes"
         title="Precios claros, con IVA incluido"
         sub="Elige el plan del estudio. Sin sorpresas: cada plan indica qué Módulo incluye."
+        photo="despacho"
       />
       <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <div className="card flex flex-col p-5">
-          <p className="font-bold">Honorarios Pro</p>
-          <p className="kpi mt-2">
+        <div className="card flex flex-col p-6">
+          <p className="font-display text-2xl font-semibold text-navy">Honorarios Pro</p>
+          <p className="kpi mt-2 text-navy">
             {formatGs(99000)}
-            <span className="text-base font-medium text-muted-foreground"> / mes</span>
+            <span className="font-sans text-sm font-medium text-muted-foreground"> / mes</span>
           </p>
           <p className="small text-muted-foreground">IVA incluido.</p>
           <ul className="small mt-4 flex-1 space-y-2">
@@ -45,14 +46,16 @@ function Precios() {
             Probar Honorarios
           </Link>
         </div>
-        <div className="card relative flex flex-col !border-gold p-5 ring-2 ring-gold-soft">
-          <span className="chip absolute -top-3 right-4 !bg-gold !text-gold-foreground">
+        <div className="card chrome-surface relative flex flex-col p-6 ring-1 ring-silver/70">
+          <span className="chip-chrome absolute -top-3 right-4">
             Más elegido
           </span>
-          <p className="font-bold">Jurisprudencia Profesional</p>
-          <p className="kpi mt-2">
+          <p className="font-display text-2xl font-semibold text-navy">
+            Jurisprudencia Profesional
+          </p>
+          <p className="kpi mt-2 text-navy">
             {formatGs(99000)}
-            <span className="text-base font-medium text-muted-foreground"> / mes</span>
+            <span className="font-sans text-sm font-medium text-muted-foreground"> / mes</span>
           </p>
           <p className="small text-muted-foreground">IVA incluido · Sin contrato anual.</p>
           <ul className="small mt-4 flex-1 space-y-2">
@@ -65,14 +68,16 @@ function Precios() {
               <li key={g}>✓ {g}</li>
             ))}
           </ul>
-          <Link to="/jurisprudencia" className="btn btn-gold mt-5 w-full">
+          <Link to="/jurisprudencia" className="btn btn-chrome mt-5 w-full">
             Probar Jurisprudencia
           </Link>
         </div>
-        <div className="card flex flex-col !border-navy bg-navy p-5 text-navy-foreground">
-          <p className="font-bold">Miembro Fundador</p>
-          <p className="kpi mt-2">{formatGs(1290000)}</p>
-          <p className="small opacity-80">Pago único • Acceso vitalicio • IVA incluido.</p>
+        <div className="card navy-panel flex flex-col p-6 text-navy-foreground">
+          <p className="font-display text-2xl font-semibold text-navy-foreground">
+            Miembro Fundador
+          </p>
+          <p className="kpi mt-2 text-navy-foreground">{formatGs(1290000)}</p>
+          <p className="small text-silver">Pago único • Acceso vitalicio • IVA incluido.</p>
           <ul className="small mt-4 flex-1 space-y-2">
             {[
               "Acceso a los 12 Módulos",
@@ -83,14 +88,14 @@ function Precios() {
               <li key={g}>✓ {g}</li>
             ))}
           </ul>
-          <Link to="/modulos" className="btn btn-gold mt-5 w-full">
+          <Link to="/modulos" className="btn btn-chrome mt-5 w-full">
             Ver los 12 Módulos
           </Link>
         </div>
       </div>
 
-      <div className="card mt-6 p-5">
-        <h2 className="text-xl font-bold">Preguntas frecuentes</h2>
+      <div className="card mt-6 p-6">
+        <h2 className="font-display text-2xl font-semibold text-navy">Preguntas frecuentes</h2>
         <div className="mt-3 space-y-2">
           {FAQ.map(([q, a], i) => (
             <div key={q} className="rounded-xl border">

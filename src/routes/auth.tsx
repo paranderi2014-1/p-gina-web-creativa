@@ -34,10 +34,16 @@ function Auth() {
     if (result.error) setMessage("No se pudo iniciar sesión. Intentá de nuevo.");
   };
   return (
-    <section className="mx-auto max-w-md py-10">
-      <img src={emblem} alt="LEX IA PY" width={56} height={56} className="mb-5 rounded-md" />
-      <p className="text-xs font-bold uppercase text-kicker">www.lexiapy.com</p>
-      <h1 className="font-display mt-2 text-3xl font-bold text-navy">
+    <section className="card mx-auto my-10 max-w-md p-6 sm:p-8">
+      <img
+        src={emblem}
+        alt="LEX IA PY"
+        width={56}
+        height={56}
+        className="mb-5 rounded-[12px] border border-silver/60 shadow-sm"
+      />
+      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-kicker">www.lexiapy.com</p>
+      <h1 className="font-display mt-2 text-3xl font-semibold text-navy">
         {mode === "signup"
           ? "Creá tu cuenta LEX IA"
           : mode === "reset"

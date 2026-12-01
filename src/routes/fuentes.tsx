@@ -19,6 +19,7 @@ function Fuentes() {
         kicker="Fuentes Oficiales en Vivo"
         title="Verifica siempre en la fuente oficial"
         sub="Cada tarjeta abre en una pestaña nueva. LEX IA PY cita y resume; la fuente oficial manda."
+        photo="justicia"
       />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SOURCES.map((s, i) => (
@@ -27,10 +28,12 @@ function Fuentes() {
             href={s.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="card block p-4 transition-shadow hover:shadow-lg"
+            className="card-interactive block p-5"
           >
             <span className="chip">{String(i + 1).padStart(2, "0")} • Oficial</span>
-            <h2 className="mt-3 font-bold leading-tight">{s.name}</h2>
+            <h2 className="font-display mt-3 text-xl font-semibold leading-tight text-navy">
+              {s.name}
+            </h2>
             <p className="small mt-2 leading-relaxed text-muted-foreground">{s.desc}</p>
             <p className="small mt-3">
               <b>Lo usa:</b> {s.uses}

@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getSource, type ModuleIconKey } from "@/lib/lexia-data";
+import { MAQUETA_PHOTOS, type MaquetaPhotoKey } from "@/lib/lexia-media";
 
 export const MODULE_ICONS: Record<ModuleIconKey, LucideIcon> = {
   calculator: Calculator,
@@ -38,15 +39,33 @@ export function SectionTitle({
   kicker,
   title,
   sub,
+  photo,
 }: {
   kicker: string;
   title: string;
   sub?: string;
+  photo?: MaquetaPhotoKey;
 }) {
+  if (photo) {
+    return (
+      <div className="lexia-hero-banner p-6 sm:p-8">
+        <img src={MAQUETA_PHOTOS[photo]} alt="" aria-hidden className="lexia-hero-banner-img" />
+        <div className="lexia-hero-banner-inner max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-silver">
+            {kicker}
+          </p>
+          <h1 className="font-display mt-2 text-[clamp(30px,5vw,44px)] font-semibold leading-[1.08] text-navy-foreground">
+            {title}
+          </h1>
+          {sub && <p className="mt-3 text-sm leading-relaxed text-silver-light/85">{sub}</p>}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="max-w-3xl">
-      <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">{kicker}</p>
-      <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
+      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-kicker">{kicker}</p>
+      <h1 className="font-display mt-2 text-[clamp(30px,5vw,46px)] font-semibold leading-[1.06] text-navy">
         {title}
       </h1>
       {sub && <p className="mt-3 leading-relaxed text-muted-foreground">{sub}</p>}
@@ -86,11 +105,11 @@ export function DemoCard({
   children: ReactNode;
 }) {
   return (
-    <div className="card p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          {icon}
-          {title}
+    <div className="card p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
+        <h2 className="font-display flex items-center gap-3 text-2xl font-semibold text-navy">
+          {icon && <span className="icon-badge-chrome">{icon}</span>}
+          <span>{title}</span>
         </h2>
         {aside}
       </div>
@@ -104,12 +123,12 @@ export function ProgressBar({
   tone = "success",
 }: {
   value: number;
-  tone?: "success" | "gold";
+  tone?: "success" | "gold" | "chrome";
 }) {
   return (
     <div className="mt-2 h-2 overflow-hidden rounded-full bg-track">
       <div
-        className={`h-full transition-all ${tone === "gold" ? "bg-gold" : "bg-success"}`}
+        className={`h-full transition-all ${tone === "gold" || tone === "chrome" ? "chrome-progress" : "bg-navy-700"}`}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
       />
     </div>

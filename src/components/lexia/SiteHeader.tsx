@@ -72,9 +72,11 @@ export function SiteHeader() {
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8 rounded-md lg:hidden"
+            className="h-8 w-8 rounded-[9px] border border-silver-light/40 shadow-xs lg:hidden"
           />
-          <span className="font-display text-base font-bold text-navy">LEX IA PY</span>
+          <span className="font-display text-lg font-semibold tracking-tight text-navy">
+            LEX IA PY
+          </span>
           <span className="hidden text-xs text-muted-foreground sm:inline">
             / Derecho paraguayo
           </span>
@@ -111,20 +113,28 @@ export function SiteHeader() {
         />
       )}
       <aside className={`lexia-sidebar ${open ? "is-open" : ""}`}>
-        <Link to="/" className="flex items-center gap-3 px-2 pb-6" onClick={() => setOpen(false)}>
+        <Link
+          to="/"
+          className="mb-4 flex items-center gap-3 border-b border-silver-light/15 px-2 pb-5"
+          onClick={() => setOpen(false)}
+        >
           <img
             src={emblem}
             alt="LEX IA PY"
             width={44}
             height={44}
-            className="h-11 w-11 rounded-md"
+            className="h-10 w-10 rounded-[10px] border border-silver-light/25 shadow-sm"
           />
           <span>
-            <b className="font-display block text-xl">LEX IA PY</b>
-            <span className="text-[10px] text-gold-soft">www.lexiapy.com · Paraguay</span>
+            <b className="font-display block text-xl font-semibold text-navy-foreground">
+              LEX IA PY
+            </b>
+            <span className="text-[10px] uppercase tracking-[0.14em] text-silver">
+              www.lexiapy.com · Paraguay
+            </span>
           </span>
         </Link>
-        <label className="mb-4 block rounded-md border border-navy-foreground/20 p-3 text-[10px] uppercase text-navy-foreground/75">
+        <label className="mb-4 block rounded-[11px] border border-silver-light/15 bg-navy-800/45 p-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-silver-dark">
           Vista de trabajo
           <select
             aria-label="Vista de trabajo"
@@ -143,7 +153,7 @@ export function SiteHeader() {
           {NAV.map((n) => (
             <div key={n.to}>
               {"group" in n && (
-                <p className="mb-2 mt-4 px-3 text-[9px] font-semibold tracking-widest text-navy-foreground/55">
+                <p className="mb-1.5 mt-4 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-silver-dark">
                   {n.group}
                 </p>
               )}
@@ -154,18 +164,20 @@ export function SiteHeader() {
                 className="lexia-nav-link"
                 activeProps={{ className: "active" }}
               >
-                <n.icon size={17} className="shrink-0 text-gold" />
+                <n.icon size={17} className="shrink-0" />
                 <span>{n.label}</span>
               </Link>
             </div>
           ))}
         </nav>
-        <div className="mt-6 border-t border-navy-foreground/20 px-3 pt-4 text-[10px] text-navy-foreground/70">
-          <p className="text-gold-soft">Supervisión humana primero</p>
-          <p className="mt-1">Legislación paraguaya · Fuentes oficiales</p>
+        <div className="lexia-side-promo text-[11.5px] text-silver-light/80">
+          <p className="font-display text-[15px] font-semibold text-navy-foreground">
+            Supervisión humana primero
+          </p>
+          <p className="mt-1 text-silver">Legislación paraguaya · Fuentes oficiales</p>
           <Link
             to="/precios"
-            className="mt-3 block font-semibold text-gold"
+            className="mt-3 inline-block font-semibold tracking-wide text-silver-light underline-offset-4 hover:text-navy-foreground hover:underline"
             onClick={() => setOpen(false)}
           >
             Probar gratis →

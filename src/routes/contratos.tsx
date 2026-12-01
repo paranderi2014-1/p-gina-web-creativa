@@ -20,6 +20,7 @@ function Contratos() {
         kicker="Contratos"
         title="Del wizard al documento, sin fricción"
         sub="Wizard laboral de 7 pasos y wizard de servicios de 5 pasos, resumidos aquí en 3 pasos de demostración. Sistema de 92 cláusulas."
+        photo="biblioteca"
       />
       <div className="mt-6">
         <ContratosDemo />

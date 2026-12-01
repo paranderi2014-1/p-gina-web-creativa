@@ -36,6 +36,7 @@ function Modulos() {
         kicker="Módulos LEX IA"
         title="Los 12 Módulos, sin omitir ninguno"
         sub="Cada Módulo tiene su lista completa de funciones, su fundamento legal y una demo interactiva. Usa el buscador para filtrar."
+        photo="biblioteca"
       />
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
         <input
@@ -69,13 +70,13 @@ function Modulos() {
       <div className="card mt-4 p-4 sm:p-6">
         <div className="flex flex-wrap justify-between gap-3">
           <div>
-            <p className="text-[12px] font-extrabold tracking-widest text-kicker">
+            <p className="text-[11px] font-bold tracking-[0.2em] text-kicker">
               MÓDULO {actual.id} DE 12
             </p>
-            <h2 className="font-display mt-1 text-3xl font-bold text-navy">{actual.code}</h2>
+            <h2 className="font-display mt-1 text-3xl font-semibold text-navy">{actual.code}</h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">{actual.short}</p>
           </div>
-          <span className="chip h-fit">En funcionamiento</span>
+          <span className="chip-chrome h-fit">En funcionamiento</span>
         </div>
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <div>

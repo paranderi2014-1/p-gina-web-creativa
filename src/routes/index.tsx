@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/seo";
 import { LexiaChat } from "@/components/lexia/LexiaChat";
 import { HonorariosDemo } from "@/components/lexia/demos/HonorariosDemo";
 import { EXTRA_SERVICES } from "@/lib/lexia-services";
-import { Button } from "@/components/ui/button";
+import { MAQUETA_PHOTOS, SERVICE_PHOTO_MAP } from "@/lib/lexia-media";
 import { ModuleGrid } from "@/components/lexia/ModuleGrid";
 
 export const Route = createFileRoute("/")({
@@ -42,15 +42,32 @@ function Inicio() {
         <HonorariosDemo />
       </section>
       <section className="mt-8">
-        <p className="text-xs font-bold uppercase text-kicker">Acceso rápido · LEX IA PY</p>
-        <h2 className="font-display mt-2 text-2xl font-bold text-navy">
-          Tu espacio jurídico, en un solo lugar.
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Tecnología justa para el derecho paraguayo. 12 módulos en funcionamiento, con supervisión
-          humana primero.
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="lexia-hero-banner p-6 sm:p-8">
+          <img
+            src={MAQUETA_PHOTOS.sede}
+            alt=""
+            aria-hidden
+            className="lexia-hero-banner-img"
+          />
+          <div className="lexia-hero-banner-inner">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-silver">
+              Acceso rápido · LEX IA PY
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-semibold leading-tight text-navy-foreground sm:text-4xl">
+              Tu espacio jurídico, en un solo lugar.
+            </h2>
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-silver-light/85">
+              Tecnología justa para el derecho paraguayo. 12 módulos en funcionamiento, con
+              supervisión humana primero.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="chip-glass">✓ Supervisión humana primero</span>
+              <span className="chip-glass">✓ Fuentes verificables</span>
+              <span className="chip-glass">✓ Ley N° 7593/2025</span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-4 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
               to: "/asistente",
@@ -73,28 +90,22 @@ function Inicio() {
               description: "Honorarios, liquidación e intereses",
             },
           ].map((item) => (
-            <Button
+            <Link
               key={item.to}
-              asChild
-              variant="outline"
-              className="h-auto justify-start whitespace-normal p-4"
+              to={item.to}
+              className="card-interactive flex items-center gap-3 p-4 text-left"
             >
-              <Link to={item.to}>
-                <span>
-                  <b className="block">{item.label}</b>
-                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                    {item.description}
-                  </span>
+              <span className="min-w-0 flex-1">
+                <b className="font-display block text-lg font-semibold text-navy">{item.label}</b>
+                <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                  {item.description}
                 </span>
-                <ArrowRight className="ml-auto shrink-0" />
-              </Link>
-            </Button>
+              </span>
+              <span className="icon-badge-chrome">
+                <ArrowRight size={16} />
+              </span>
+            </Link>
           ))}
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <span className="chip">✓ Supervisión humana primero</span>
-          <span className="chip">✓ Fuentes verificables</span>
-          <span className="chip">✓ Ley N° 7593/2025</span>
         </div>
       </section>
 
@@ -115,10 +126,10 @@ function Inicio() {
       </section>
 
       <section className="mt-10">
-        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-kicker">
           Los 12 Módulos
         </p>
-        <h2 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
+        <h2 className="font-display mt-2 text-[clamp(30px,5vw,46px)] font-semibold leading-[1.06] text-navy">
           Todo el estudio, en una sola plataforma
         </h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -128,8 +139,8 @@ function Inicio() {
       </section>
 
       <section className="mt-10 grid gap-4 lg:grid-cols-2">
-        <div className="border-t pt-5">
-          <h2 className="text-xl font-bold">Protocolo LEX IA</h2>
+        <div className="card p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-semibold text-navy">Protocolo LEX IA</h2>
           <ul className="small mt-3 space-y-2">
             {PROTOCOLO.map((p) => (
               <li key={p} className="flex gap-2">
@@ -139,8 +150,10 @@ function Inicio() {
             ))}
           </ul>
         </div>
-        <div className="border-t pt-5">
-          <h2 className="text-xl font-bold">Legislación citada en toda la web</h2>
+        <div className="card p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-semibold text-navy">
+            Legislación citada en toda la web
+          </h2>
           <p className="small mt-3 leading-relaxed text-muted-foreground">{LEGISLACION_CITADA}</p>
           <Link to="/fuentes" className="btn btn-line mt-4">
             Ver Fuentes Oficiales en Vivo
@@ -148,24 +161,37 @@ function Inicio() {
         </div>
       </section>
       <section className="mt-10">
-        <h2 className="font-display text-2xl font-bold text-navy">
+        <h2 className="font-display text-3xl font-semibold text-navy">
           Servicios y entorno profesional LEX IA
         </h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {EXTRA_SERVICES.map((service) => (
-            <Link
-              key={service.slug}
-              to={`/${service.slug}`}
-              className="rounded-md border bg-card p-4"
-            >
-              <h3 className="font-bold">{service.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                {service.description}
-              </p>
-            </Link>
-          ))}
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {EXTRA_SERVICES.map((service) => {
+            const photoKey = SERVICE_PHOTO_MAP[service.slug] ?? "sede";
+            return (
+              <Link
+                key={service.slug}
+                to={`/${service.slug}`}
+                className="lexia-photo-card"
+              >
+                <img
+                  src={MAQUETA_PHOTOS[photoKey]}
+                  alt=""
+                  aria-hidden
+                  className="lexia-photo-card-img"
+                />
+                <div className="lexia-photo-card-body">
+                  <h3 className="font-display text-xl font-semibold text-navy-foreground">
+                    {service.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-silver-light/85">
+                    {service.description}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
-        <p className="mt-5 border-l-2 border-gold pl-4 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-5 rounded-r-xl border-l-2 border-silver bg-card py-3 pl-4 pr-4 text-xs leading-relaxed text-muted-foreground shadow-xs">
           Las demostraciones anteriores se conservan. La base de 8 fallos es ilustrativa, no una
           base real de +3.000 fallos. El monitoreo CSJ de 3 consultas diarias sigue siendo
           demostrativo; no hay conexión automática ni credenciales CSJ almacenadas. Voz, firma,

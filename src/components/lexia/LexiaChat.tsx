@@ -196,11 +196,17 @@ export function LexiaChat({
   }, [threadId, user]);
   return (
     <section className="lexia-chat" aria-label="Chat Lexia" data-client-ready={ready}>
-      <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-b bg-muted/60 px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-3">
-          <img src={emblem} alt="" width={40} height={40} className="h-10 w-10 rounded-md" />
+          <img
+            src={emblem}
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-[10px] border border-silver/50 shadow-xs"
+          />
           <div>
-            <h2 className="font-display text-lg font-bold text-navy">
+            <h2 className="font-display text-xl font-semibold text-navy">
               Lexia{" "}
               <span className="font-sans text-xs font-normal text-muted-foreground">
                 · Asistente LEX IA
@@ -229,19 +235,19 @@ export function LexiaChat({
                 alt="Emblema de Lexia"
                 width={68}
                 height={68}
-                className="mb-5 h-16 w-16 rounded-md"
+                className="mb-5 h-16 w-16 rounded-[14px] border border-silver/60 shadow-md"
               />
-              <p className="text-xs font-bold uppercase tracking-widest text-kicker">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-kicker">
                 Derecho paraguayo · www.lexiapy.com
               </p>
-              <h1 className="font-display mt-3 text-3xl font-semibold text-navy">
+              <h1 className="font-display mt-2.5 text-4xl font-semibold text-navy">
                 ¿Qué necesitás resolver?
               </h1>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
                 Consultas, normas y procedimientos, con fundamentos verificables y supervisión
                 humana.
               </p>
-              <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
+              <div className="mt-6 grid w-full gap-2.5 sm:grid-cols-2">
                 {[
                   "¿Qué establece el Código del Trabajo sobre despido sin causa?",
                   "¿Qué ley regula los contratos de alquiler en Paraguay?",
@@ -251,13 +257,13 @@ export function LexiaChat({
                   <Button
                     key={q}
                     variant="outline"
-                    className="h-auto min-h-12 whitespace-normal text-left text-xs"
+                    className="h-auto min-h-12 justify-start whitespace-normal rounded-[12px] border-border bg-card px-4 py-3 text-left text-xs shadow-xs transition-all hover:border-silver hover:bg-muted"
                     onClick={() => {
                       setInput(q);
                       textarea.current?.focus();
                     }}
                   >
-                    <BookOpen className="shrink-0" />
+                    <BookOpen className="shrink-0 text-navy-700" />
                     {q}
                   </Button>
                 ))}
