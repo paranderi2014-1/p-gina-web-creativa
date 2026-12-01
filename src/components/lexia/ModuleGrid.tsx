@@ -6,7 +6,7 @@ import { MODULE_ICONS } from "./shared";
 export function ModuleGrid({ modules }: { modules: LexModule[] }) {
   if (modules.length === 0) {
     return (
-      <p className="small mt-6 rounded-xl bg-tint-warm p-4">
+      <p className="small mt-6 rounded-xl bg-tint-silver p-4">
         Ningún módulo coincide con esa búsqueda.
       </p>
     );

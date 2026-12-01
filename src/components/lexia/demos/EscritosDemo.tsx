@@ -8,7 +8,7 @@ export function EscritosDemo() {
   const [pretension, setPretension] = useState("Cobro de Gs. 25.000.000 más intereses");
   const [monto, setMonto] = useState("Gs. 25.000.000");
   return (
-    <DemoCard title="Generador de Escritos" icon={<FileCheck size={20} className="text-gold" />}>
+    <DemoCard title="Generador de Escritos" icon={<FileCheck size={20} className="text-chrome-dark" />}>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="field">
           Carátula

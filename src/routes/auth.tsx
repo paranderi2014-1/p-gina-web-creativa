@@ -35,7 +35,7 @@ function Auth() {
   };
   return (
     <section className="mx-auto max-w-md py-10">
-      <img src={emblem} alt="LEX IA PY" width={56} height={56} className="mb-5 rounded-md" />
+      <img src={emblem} alt="LEX IA PY" width={56} height={56} className="emblem-silver mb-5 rounded-md" />
       <p className="text-xs font-bold uppercase text-kicker">www.lexiapy.com</p>
       <h1 className="font-display mt-2 text-3xl font-bold text-navy">
         {mode === "signup"

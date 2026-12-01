@@ -65,7 +65,7 @@ export function GestionDemo() {
   );
 
   return (
-    <DemoCard title="CRM Legal — clientes y casos" icon={<Users size={20} className="text-gold" />}>
+    <DemoCard title="CRM Legal — clientes y casos" icon={<Users size={20} className="text-chrome-dark" />}>
       <div className="mt-4 grid gap-2 sm:grid-cols-4 sm:items-end">
         <input
           value={nombre}
@@ -133,7 +133,7 @@ export function GestionDemo() {
             </div>
           ))}
           {visibles.length === 0 && (
-            <p className="small rounded-xl bg-tint-warm p-3">Sin resultados para ese filtro.</p>
+            <p className="small rounded-xl bg-tint-silver p-3">Sin resultados para ese filtro.</p>
           )}
         </div>
       )}

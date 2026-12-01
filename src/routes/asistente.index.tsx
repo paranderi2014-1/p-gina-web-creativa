@@ -27,7 +27,7 @@ function Asistente() {
                 key={t.id}
                 to="/asistente/$threadId"
                 params={{ threadId: t.id }}
-                className="rounded-md border bg-card p-3 text-sm hover:border-gold"
+                className="rounded-md border bg-card p-3 text-sm hover:border-chrome-dark"
               >
                 {t.title}
               </Link>

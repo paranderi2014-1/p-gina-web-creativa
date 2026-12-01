@@ -165,7 +165,7 @@ function Inicio() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 border-l-2 border-gold pl-4 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-5 border-l-2 border-chrome-dark pl-4 text-xs leading-relaxed text-muted-foreground">
           Las demostraciones anteriores se conservan. La base de 8 fallos es ilustrativa, no una
           base real de +3.000 fallos. El monitoreo CSJ de 3 consultas diarias sigue siendo
           demostrativo; no hay conexión automática ni credenciales CSJ almacenadas. Voz, firma,

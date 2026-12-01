@@ -72,7 +72,7 @@ export function SiteHeader() {
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8 rounded-md lg:hidden"
+            className="emblem-silver h-8 w-8 rounded-md lg:hidden"
           />
           <span className="font-display text-base font-bold text-navy">LEX IA PY</span>
           <span className="hidden text-xs text-muted-foreground sm:inline">
@@ -117,11 +117,11 @@ export function SiteHeader() {
             alt="LEX IA PY"
             width={44}
             height={44}
-            className="h-11 w-11 rounded-md"
+            className="emblem-silver h-11 w-11 rounded-md ring-1 ring-chrome/40"
           />
           <span>
-            <b className="font-display block text-xl">LEX IA PY</b>
-            <span className="text-[10px] text-gold-soft">www.lexiapy.com · Paraguay</span>
+            <b className="chrome-text font-display block text-xl">LEX IA PY</b>
+            <span className="text-[10px] text-chrome-soft">www.lexiapy.com · Paraguay</span>
           </span>
         </Link>
         <label className="mb-4 block rounded-md border border-navy-foreground/20 p-3 text-[10px] uppercase text-navy-foreground/75">
@@ -154,18 +154,18 @@ export function SiteHeader() {
                 className="lexia-nav-link"
                 activeProps={{ className: "active" }}
               >
-                <n.icon size={17} className="shrink-0 text-gold" />
+                <n.icon size={17} className="shrink-0 text-chrome" />
                 <span>{n.label}</span>
               </Link>
             </div>
           ))}
         </nav>
         <div className="mt-6 border-t border-navy-foreground/20 px-3 pt-4 text-[10px] text-navy-foreground/70">
-          <p className="text-gold-soft">Supervisión humana primero</p>
+          <p className="text-chrome-soft">Supervisión humana primero</p>
           <p className="mt-1">Legislación paraguaya · Fuentes oficiales</p>
           <Link
             to="/precios"
-            className="mt-3 block font-semibold text-gold"
+            className="mt-3 block font-semibold text-chrome"
             onClick={() => setOpen(false)}
           >
             Probar gratis →

@@ -39,3 +39,4 @@ use the editor.
 - The chat uses AI Elements primitives and the Gateway Responses surface with domain-restricted official research; raw streaming stays in a server route while history operations use authenticated server functions.
 - Additional service inventory is centralized in `src/lib/lexia-services.ts` with separate leaf routes; preserve existing demos and explicitly distinguish inactive external services from connected capabilities.
 - The shared root shell wraps all pages with the account provider and platform sidebar; keep all navigation destinations registered in the same change.
+- Visual identity is deep navy + chrome silver + white: brand tokens (`--navy*`, `--chrome*`, `--tint-*`, `.btn-chrome`, `.chrome-rule`, `.chrome-text`, `.emblem-silver`) live in `src/styles.css`; display type is Cormorant Garamond and interface type is Manrope. Never reintroduce gold, cream or beige accents — use the chrome tokens instead.

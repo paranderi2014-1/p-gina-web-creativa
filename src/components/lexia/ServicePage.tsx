@@ -26,7 +26,7 @@ export function ServicePage({ slug }: { slug: string }) {
             ))}
           </ul>
         </div>
-        <div className="border-l-2 border-gold pl-5">
+        <div className="border-l-2 border-chrome-dark pl-5">
           <h2 className="font-bold">Normativa paraguaya</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {service.legal}. Su aplicación y vigencia requieren verificar el texto oficial y la

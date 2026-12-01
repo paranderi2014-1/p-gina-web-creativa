@@ -45,8 +45,8 @@ function Precios() {
             Probar Honorarios
           </Link>
         </div>
-        <div className="card relative flex flex-col !border-gold p-5 ring-2 ring-gold-soft">
-          <span className="chip absolute -top-3 right-4 !bg-gold !text-gold-foreground">
+        <div className="card relative flex flex-col !border-chrome-dark p-5 ring-2 ring-chrome-soft">
+          <span className="chip absolute -top-3 right-4 !bg-chrome !text-chrome-foreground">
             Más elegido
           </span>
           <p className="font-bold">Jurisprudencia Profesional</p>
@@ -65,7 +65,7 @@ function Precios() {
               <li key={g}>✓ {g}</li>
             ))}
           </ul>
-          <Link to="/jurisprudencia" className="btn btn-gold mt-5 w-full">
+          <Link to="/jurisprudencia" className="btn btn-chrome mt-5 w-full">
             Probar Jurisprudencia
           </Link>
         </div>
@@ -83,7 +83,7 @@ function Precios() {
               <li key={g}>✓ {g}</li>
             ))}
           </ul>
-          <Link to="/modulos" className="btn btn-gold mt-5 w-full">
+          <Link to="/modulos" className="btn btn-chrome mt-5 w-full">
             Ver los 12 Módulos
           </Link>
         </div>

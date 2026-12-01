@@ -30,7 +30,7 @@ export function VigilanciaDemo() {
   return (
     <DemoCard
       title="Panel de Vigilancia"
-      icon={<Eye size={20} className="text-gold" />}
+      icon={<Eye size={20} className="text-chrome-dark" />}
       aside={
         <span className="chip">
           <Bell size={13} /> {nuevas} notificaciones nuevas
@@ -46,7 +46,7 @@ export function VigilanciaDemo() {
           </div>
         ))}
       </div>
-      <button type="button" className="btn btn-gold mt-4" onClick={simular}>
+      <button type="button" className="btn btn-chrome mt-4" onClick={simular}>
         <Sparkles size={16} /> Simular nueva actuación en vivo
       </button>
       <div className="mt-4 space-y-2">

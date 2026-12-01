@@ -39,7 +39,7 @@ export function HonorariosDemo() {
   return (
     <DemoCard
       title="Honorarios LEX IA — calculadora en vivo"
-      icon={<Calculator size={20} className="text-gold" />}
+      icon={<Calculator size={20} className="text-chrome-dark" />}
       aside={
         <span className="chip">
           Jornal vigente: {formatGs(JORNAL_MINIMO)} • Res. MTESS N° 670/2026
@@ -83,14 +83,14 @@ export function HonorariosDemo() {
           <p className="small opacity-80">Máximo estimado</p>
           <p className="kpi mt-1">{formatGs(r.max)}</p>
         </div>
-        <div className="rounded-xl border border-gold-soft p-4">
+        <div className="rounded-xl border border-chrome-soft p-4">
           <p className="small text-muted-foreground">Fundamento</p>
           <p className="mt-1 font-bold">{r.fundamento}</p>
           <p className="small mt-1">Ley N° 1376/88, mod. Ley N° 4590/12.</p>
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl border border-gold-soft bg-tint-cream p-4">
+      <div className="mt-4 rounded-xl border border-chrome-soft bg-tint-steel p-4">
         <p className="font-bold">Desglose</p>
         <p className="small mt-1">
           Base {formatGs(monto)} • Instancia {instancia} • Modalidad {modalidad} • Rango calculado

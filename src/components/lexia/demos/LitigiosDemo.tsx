@@ -36,7 +36,7 @@ export function LitigiosDemo() {
   return (
     <DemoCard
       title="Litigios Laborales — tabla de juicios"
-      icon={<Briefcase size={20} className="text-gold" />}
+      icon={<Briefcase size={20} className="text-chrome-dark" />}
     >
       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
         <input
