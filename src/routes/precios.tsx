@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { formatGs } from "@/lib/lexia-calc";
 import { FAQ } from "@/lib/lexia-data";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
+import { sectionPhoto } from "@/lib/lexia-photos";
 
 export const Route = createFileRoute("/precios")({
   head: () =>
@@ -22,15 +23,19 @@ function Precios() {
         kicker="Precios en guaraníes"
         title="Precios claros, con IVA incluido"
         sub="Elige el plan del estudio. Sin sorpresas: cada plan indica qué Módulo incluye."
+        photo={sectionPhoto("precios")}
       />
       <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <div className="card flex flex-col p-5">
-          <p className="font-bold">Honorarios Pro</p>
+        <div
+          className="photo-card flex flex-col p-5"
+          style={{ "--photo": `url(${sectionPhoto("calculadoras")})` } as CSSProperties}
+        >
+          <p className="font-bold text-white">Honorarios Pro</p>
           <p className="kpi mt-2">
             {formatGs(99000)}
-            <span className="text-base font-medium text-muted-foreground"> / mes</span>
+            <span className="text-base font-medium text-chrome-soft"> / mes</span>
           </p>
-          <p className="small text-muted-foreground">IVA incluido.</p>
+          <p className="small text-chrome-soft">IVA incluido.</p>
           <ul className="small mt-4 flex-1 space-y-2">
             {[
               "Calculadora judicial completa",
@@ -41,20 +46,23 @@ function Precios() {
               <li key={g}>✓ {g}</li>
             ))}
           </ul>
-          <Link to="/calculadoras" className="btn btn-navy mt-5 w-full">
+          <Link to="/calculadoras" className="btn btn-chrome mt-5 w-full">
             Probar Honorarios
           </Link>
         </div>
-        <div className="card relative flex flex-col !border-chrome-dark p-5 ring-2 ring-chrome-soft">
+        <div
+          className="photo-card relative flex flex-col p-5 ring-2 ring-chrome/60"
+          style={{ "--photo": `url(${sectionPhoto("jurisprudencia")})` } as CSSProperties}
+        >
           <span className="chip absolute -top-3 right-4 !bg-chrome !text-chrome-foreground">
             Más elegido
           </span>
-          <p className="font-bold">Jurisprudencia Profesional</p>
+          <p className="font-bold text-white">Jurisprudencia Profesional</p>
           <p className="kpi mt-2">
             {formatGs(99000)}
-            <span className="text-base font-medium text-muted-foreground"> / mes</span>
+            <span className="text-base font-medium text-chrome-soft"> / mes</span>
           </p>
-          <p className="small text-muted-foreground">IVA incluido · Sin contrato anual.</p>
+          <p className="small text-chrome-soft">IVA incluido · Sin contrato anual.</p>
           <ul className="small mt-4 flex-1 space-y-2">
             {[
               "Búsqueda semántica, híbrida y exacta",
@@ -69,10 +77,13 @@ function Precios() {
             Probar Jurisprudencia
           </Link>
         </div>
-        <div className="card flex flex-col !border-navy bg-navy p-5 text-navy-foreground">
-          <p className="font-bold">Miembro Fundador</p>
+        <div
+          className="photo-card flex flex-col p-5"
+          style={{ "--photo": `url(${sectionPhoto("modulos")})` } as CSSProperties}
+        >
+          <p className="font-bold text-white">Miembro Fundador</p>
           <p className="kpi mt-2">{formatGs(1290000)}</p>
-          <p className="small opacity-80">Pago único • Acceso vitalicio • IVA incluido.</p>
+          <p className="small text-chrome-soft">Pago único • Acceso vitalicio • IVA incluido.</p>
           <ul className="small mt-4 flex-1 space-y-2">
             {[
               "Acceso a los 12 Módulos",
@@ -89,7 +100,10 @@ function Precios() {
         </div>
       </div>
 
-      <div className="card mt-6 p-5">
+      <div
+        className="card card-photo mt-6 p-5"
+        style={{ "--photo": `url(${sectionPhoto("fuentes")})` } as CSSProperties}
+      >
         <h2 className="text-xl font-bold">Preguntas frecuentes</h2>
         <div className="mt-3 space-y-2">
           {FAQ.map(([q, a], i) => (

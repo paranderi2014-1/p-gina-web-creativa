@@ -3,6 +3,7 @@ import { Check, ExternalLink } from "lucide-react";
 import { EXTRA_SERVICES } from "@/lib/lexia-services";
 import { getModule, getSource } from "@/lib/lexia-data";
 import { SectionTitle } from "./shared";
+import { sectionPhoto } from "@/lib/lexia-photos";
 import { Button } from "@/components/ui/button";
 import { ModuleDemo } from "./demos";
 import { useState } from "react";
@@ -13,7 +14,12 @@ export function ServicePage({ slug }: { slug: string }) {
   const source = getSource(service.source);
   return (
     <section className="py-6">
-      <SectionTitle kicker="www.lexiapy.com" title={service.title} sub={service.description} />
+      <SectionTitle
+        kicker="www.lexiapy.com"
+        title={service.title}
+        sub={service.description}
+        photo={sectionPhoto(service.slug)}
+      />
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-xl font-bold text-navy">Funciones y servicios</h2>

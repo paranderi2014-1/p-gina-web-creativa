@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
+import { sectionPhoto } from "@/lib/lexia-photos";
 import { ComplianceDemo, EjecutivosDemo, HonorariosDemo } from "@/components/lexia/demos";
 import { EXTRA_CALCULATORS } from "@/lib/lexia-services";
 import { Link } from "@tanstack/react-router";
@@ -22,6 +23,7 @@ function Calculadoras() {
         kicker="Calculadoras"
         title="Calcula en vivo, con fundamento y fuente"
         sub="Honorarios, liquidación laboral, intereses ejecutivos y multas MTESS. Cada resultado muestra el artículo aplicable."
+        photo={sectionPhoto("calculadoras")}
       />
       <div className="mt-6 space-y-5">
         <HonorariosDemo />

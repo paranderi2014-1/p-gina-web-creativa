@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -53,6 +53,31 @@ export function SiteHeader() {
   const { user } = useLexiaAuth();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+
+  // Keep the viewport still while the off-canvas menu is open: no page scroll
+  // behind the overlay and no width jump when it closes.
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [open]);
+
+  // The sidebar is permanent from 1024px up, so drop the mobile open state there.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   return (
     <>
       <header className="lexia-topbar">

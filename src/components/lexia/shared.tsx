@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import {
   Briefcase,
   Calculator,
@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getSource, type ModuleIconKey } from "@/lib/lexia-data";
+import { PHOTOS } from "@/lib/lexia-photos";
 
 export const MODULE_ICONS: Record<ModuleIconKey, LucideIcon> = {
   calculator: Calculator,
@@ -38,18 +39,24 @@ export function SectionTitle({
   kicker,
   title,
   sub,
+  photo = PHOTOS.recepcion,
 }: {
   kicker: string;
   title: string;
   sub?: string;
+  photo?: string;
 }) {
   return (
-    <div className="max-w-3xl">
-      <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">{kicker}</p>
-      <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
-        {title}
-      </h1>
-      {sub && <p className="mt-3 leading-relaxed text-muted-foreground">{sub}</p>}
+    <div className="photo-hero" style={{ "--photo": `url(${photo})` } as CSSProperties}>
+      <div className="max-w-3xl">
+        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-chrome">
+          {kicker}
+        </p>
+        <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-white">
+          {title}
+        </h1>
+        {sub && <p className="mt-3 leading-relaxed text-chrome-soft">{sub}</p>}
+      </div>
     </div>
   );
 }
@@ -86,7 +93,10 @@ export function DemoCard({
   children: ReactNode;
 }) {
   return (
-    <div className="card p-4 sm:p-6">
+    <div
+      className="card card-photo p-4 sm:p-6"
+      style={{ "--photo": `url(${PHOTOS.salaReunion})` } as CSSProperties}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {icon}

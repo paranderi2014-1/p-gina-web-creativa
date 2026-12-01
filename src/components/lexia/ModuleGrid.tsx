@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { LexModule } from "@/lib/lexia-data";
+import { modulePhoto } from "@/lib/lexia-photos";
 import { MODULE_ICONS } from "./shared";
 
 export function ModuleGrid({ modules }: { modules: LexModule[] }) {
@@ -16,24 +18,25 @@ export function ModuleGrid({ modules }: { modules: LexModule[] }) {
       {modules.map((m) => {
         const Icon = MODULE_ICONS[m.icon];
         return (
-          <article key={m.id} className="card flex flex-col p-4 transition-shadow hover:shadow-lg">
+          <article
+            key={m.id}
+            className="photo-card flex min-h-[210px] flex-col p-4"
+            style={{ "--photo": `url(${modulePhoto(m.id)})` } as CSSProperties}
+          >
             <div className="flex justify-between">
-              <span
-                className="grid h-11 w-11 place-items-center rounded-xl text-navy-foreground"
-                style={{ background: `var(--module-${m.id})` }}
-              >
+              <span className="grid h-11 w-11 place-items-center rounded-xl border border-chrome/40 bg-navy-deep/60 text-chrome-soft backdrop-blur">
                 <Icon size={20} />
               </span>
-              <span className="text-[12px] font-extrabold text-muted-foreground">
+              <span className="text-[12px] font-extrabold text-chrome-soft">
                 MÓDULO {String(m.id).padStart(2, "0")}/12
               </span>
             </div>
-            <h3 className="mt-3 font-bold leading-tight">{m.code}</h3>
-            <p className="small mt-1 flex-1 text-muted-foreground">{m.short}</p>
+            <h3 className="mt-3 font-bold leading-tight text-white">{m.code}</h3>
+            <p className="small mt-1 flex-1 text-chrome-soft">{m.short}</p>
             <Link
               to="/modulos"
               search={{ m: m.id }}
-              className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-link"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-chrome hover:underline"
             >
               Probar en vivo <ArrowRight size={15} />
             </Link>
