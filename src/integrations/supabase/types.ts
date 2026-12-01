@@ -27,6 +27,7 @@ export type Database = {
           official_url: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           case_id: string
@@ -77,6 +78,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           court?: string
           created_at?: string
@@ -125,6 +127,7 @@ export type Database = {
           subject: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           chamber?: string
           content?: string
@@ -161,21 +164,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           thread_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role: string
           thread_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
           thread_id?: string
         }
@@ -196,6 +200,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -216,6 +221,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
