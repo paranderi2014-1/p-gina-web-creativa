@@ -17,8 +17,10 @@ export function ThreadWorkspace({ id }: { id: string }) {
     <div className="py-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase text-kicker">Consultas LEX IA</p>
-          <h1 className="font-display mt-1 text-2xl font-bold text-navy break-words">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-kicker">
+            Consultas LEX IA
+          </p>
+          <h1 className="font-display mt-1 break-words text-3xl font-semibold text-navy">
             {data.thread.title}
           </h1>
         </div>

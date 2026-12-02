@@ -23,7 +23,7 @@ export function EjecutivosDemo() {
   return (
     <DemoCard
       title="Juicio Ejecutivo — intereses y control"
-      icon={<Landmark size={20} className="text-gold" />}
+      icon={<Landmark size={18} />}
     >
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <label className="field">
@@ -52,13 +52,13 @@ export function EjecutivosDemo() {
         </label>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl bg-tint-warm p-4">
-          <p className="small">Intereses calculados</p>
-          <p className="text-xl font-extrabold">{formatGs(intereses)}</p>
+        <div className="chrome-surface rounded-[13px] p-4">
+          <p className="small text-muted-foreground">Intereses calculados</p>
+          <p className="kpi mt-1 text-navy">{formatGs(intereses)}</p>
         </div>
-        <div className="rounded-xl bg-navy p-4 text-navy-foreground">
-          <p className="small opacity-80">Total capital + intereses</p>
-          <p className="text-xl font-extrabold">{formatGs(total)}</p>
+        <div className="navy-panel rounded-[13px] p-4">
+          <p className="small text-silver">Total capital + intereses</p>
+          <p className="kpi mt-1">{formatGs(total)}</p>
         </div>
       </div>
       <div className="mt-4">

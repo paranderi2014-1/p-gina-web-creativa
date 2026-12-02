@@ -14,7 +14,7 @@ export function PrediccionDemo() {
     ["Precedente favorable", precedente, setPrecedente],
   ];
   return (
-    <DemoCard title="Predicción — simulador" icon={<TrendingUp size={20} className="text-gold" />}>
+    <DemoCard title="Predicción — simulador" icon={<TrendingUp size={18} />}>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {sliders.map(([label, v, set]) => (
           <label key={label} className="field">
@@ -29,15 +29,15 @@ export function PrediccionDemo() {
           </label>
         ))}
       </div>
-      <div className="mt-4 rounded-xl bg-navy p-5 text-navy-foreground">
-        <p className="small opacity-80">Probabilidad estimada de éxito</p>
+      <div className="navy-panel mt-4 rounded-[14px] p-5">
+        <p className="small text-silver">Probabilidad estimada de éxito</p>
         <p className="kpi">{r.prob}%</p>
         <p className="small mt-1">
           Intervalo de confianza: {r.desde}% a {r.hasta}% • Sobre jurisprudencia real de 2ª
           instancia.
         </p>
         <div className="mt-3 h-3 overflow-hidden rounded-full bg-navy-foreground/20">
-          <div className="h-full bg-gold transition-all" style={{ width: `${r.prob}%` }} />
+          <div className="chrome-progress h-full transition-all" style={{ width: `${r.prob}%` }} />
         </div>
         <p className="small mt-3">{r.lectura}</p>
       </div>

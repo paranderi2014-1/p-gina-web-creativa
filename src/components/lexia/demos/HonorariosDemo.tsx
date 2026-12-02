@@ -39,7 +39,7 @@ export function HonorariosDemo() {
   return (
     <DemoCard
       title="Honorarios LEX IA — calculadora en vivo"
-      icon={<Calculator size={20} className="text-gold" />}
+      icon={<Calculator size={18} />}
       aside={
         <span className="chip">
           Jornal vigente: {formatGs(JORNAL_MINIMO)} • Res. MTESS N° 670/2026
@@ -75,23 +75,23 @@ export function HonorariosDemo() {
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl bg-muted p-4">
+        <div className="rounded-[13px] border bg-muted p-4">
           <p className="small text-muted-foreground">Mínimo estimado</p>
           <p className="kpi mt-1 text-navy">{formatGs(r.min)}</p>
         </div>
-        <div className="rounded-xl bg-navy p-4 text-navy-foreground">
-          <p className="small opacity-80">Máximo estimado</p>
+        <div className="navy-panel rounded-[13px] p-4">
+          <p className="small text-silver">Máximo estimado</p>
           <p className="kpi mt-1">{formatGs(r.max)}</p>
         </div>
-        <div className="rounded-xl border border-gold-soft p-4">
+        <div className="chrome-surface rounded-[13px] p-4">
           <p className="small text-muted-foreground">Fundamento</p>
-          <p className="mt-1 font-bold">{r.fundamento}</p>
+          <p className="mt-1 font-bold text-navy">{r.fundamento}</p>
           <p className="small mt-1">Ley N° 1376/88, mod. Ley N° 4590/12.</p>
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl border border-gold-soft bg-tint-cream p-4">
-        <p className="font-bold">Desglose</p>
+      <div className="mt-4 rounded-[13px] border border-silver/70 bg-muted p-4">
+        <p className="font-bold text-navy">Desglose</p>
         <p className="small mt-1">
           Base {formatGs(monto)} • Instancia {instancia} • Modalidad {modalidad} • Rango calculado
           en vivo.{" "}

@@ -4,6 +4,7 @@ export async function readLegalFile(file:File){
  if(!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Usá un archivo PDF o TXT.');
  const pdfjs=await import('pdfjs-dist');
  const worker=await import('pdfjs-dist/build/pdf.worker.min.mjs?url');pdfjs.GlobalWorkerOptions.workerSrc=worker.default;
- const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
- try{let text='';for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();text+=content.items.flatMap(item=>'str'in item?[item.str]:[]).join(' ')+'\n';if(text.length>200000)throw new Error('El texto supera 200.000 caracteres; dividí el documento.');}if(text.trim().length<30)throw new Error('El PDF no contiene texto extraíble. Pegá una transcripción revisada.');return text;}finally{await pdf.destroy();}
+ const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())});
+ const pdf=await task.promise;
+ try{let text='';for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();text+=content.items.flatMap(item=>'str'in item?[item.str]:[]).join(' ')+'\n';if(text.length>200000)throw new Error('El texto supera 200.000 caracteres; dividí el documento.');}if(text.trim().length<30)throw new Error('El PDF no contiene texto extraíble. Pegá una transcripción revisada.');return text;}finally{await task.destroy();}
 }

@@ -8,7 +8,7 @@ export function EscritosDemo() {
   const [pretension, setPretension] = useState("Cobro de Gs. 25.000.000 más intereses");
   const [monto, setMonto] = useState("Gs. 25.000.000");
   return (
-    <DemoCard title="Generador de Escritos" icon={<FileCheck size={20} className="text-gold" />}>
+    <DemoCard title="Generador de Escritos" icon={<FileCheck size={18} />}>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="field">
           Carátula
@@ -27,7 +27,7 @@ export function EscritosDemo() {
           <input value={monto} onChange={(e) => setMonto(e.target.value)} />
         </label>
       </div>
-      <div className="small mt-4 rounded-xl border bg-paper p-4 leading-relaxed">
+      <div className="small mt-4 rounded-[13px] border bg-muted p-4 leading-relaxed">
         <p className="font-bold">SEÑOR JUEZ — {juzgado}</p>
         <p className="mt-3">
           En los autos caratulados “{caratula}”, vengo a promover demanda por {pretension}, por la

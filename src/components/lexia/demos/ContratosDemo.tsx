@@ -20,9 +20,9 @@ export function ContratosDemo() {
   return (
     <DemoCard
       title={`Wizard de Contratos — ${paso} de 3`}
-      icon={<FileText size={20} className="text-gold" />}
+      icon={<FileText size={18} />}
     >
-      <ProgressBar value={(paso / 3) * 100} tone="gold" />
+      <ProgressBar value={(paso / 3) * 100} tone="chrome" />
 
       {paso === 1 && (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -105,13 +105,13 @@ export function ContratosDemo() {
             Siguiente <ArrowRight size={15} />
           </button>
         ) : (
-          <button type="button" className="btn btn-gold" onClick={() => setPaso(1)}>
+          <button type="button" className="btn btn-chrome" onClick={() => setPaso(1)}>
             Crear otro contrato
           </button>
         )}
       </div>
 
-      <div className="mt-4 rounded-xl border bg-paper p-4">
+      <div className="mt-4 rounded-[13px] border bg-muted p-4">
         <p className="text-[11px] font-bold tracking-widest text-muted-foreground">
           VISTA PREVIA EN VIVO
         </p>

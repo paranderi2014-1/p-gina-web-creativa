@@ -11,7 +11,7 @@ export function PrivacidadDemo() {
   return (
     <DemoCard
       title="Anonimización local — Ley N° 7593/2025"
-      icon={<Lock size={20} className="text-gold" />}
+      icon={<Lock size={18} />}
     >
       <p className="small mt-1 text-muted-foreground">
         Escribe o edita el texto. La anonimización ocurre en tu navegador, antes de enviar algo a un

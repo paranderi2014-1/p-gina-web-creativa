@@ -123,7 +123,7 @@ La consulta es oral. Devolvé una respuesta breve en español, máximo 150 palab
    if(event.type==="response.output_text.annotation.added"&&event.annotation?.type==="url_citation"&&isOfficialUrl(event.annotation.url))sources.push({url:event.annotation.url,title:event.annotation.title});
   }
   signal.throwIfAborted();if(incomplete||!completed||completed.status!=="completed")throw new Error("La investigación no se completó.");
-  for(const item of completed.output)messages.push(item);
+  for(const item of completed.output)if(item.type==="message")messages.push(item);
   const answer=completed.output.flatMap(item=>item.type==="message"?item.content.flatMap(p=>p.type==="output_text"?[p.text]:[]):[]).join("\n");
   if(!answer.trim())throw new Error("No se recibió una respuesta.");
   onPlan(sources);return answer;

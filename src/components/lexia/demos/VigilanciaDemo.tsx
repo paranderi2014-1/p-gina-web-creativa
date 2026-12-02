@@ -30,7 +30,7 @@ export function VigilanciaDemo() {
   return (
     <DemoCard
       title="Panel de Vigilancia"
-      icon={<Eye size={20} className="text-gold" />}
+      icon={<Eye size={18} />}
       aside={
         <span className="chip">
           <Bell size={13} /> {nuevas} notificaciones nuevas
@@ -39,14 +39,14 @@ export function VigilanciaDemo() {
     >
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         {EXPEDIENTES.map((x) => (
-          <div key={x.n} className="rounded-xl border p-4">
-            <p className="font-bold">{x.n}</p>
+          <div key={x.n} className="rounded-[13px] border bg-muted/50 p-4">
+            <p className="font-bold text-navy">{x.n}</p>
             <p className="small text-muted-foreground">{x.j}</p>
             <span className="chip mt-2">{x.e}</span>
           </div>
         ))}
       </div>
-      <button type="button" className="btn btn-gold mt-4" onClick={simular}>
+      <button type="button" className="btn btn-chrome mt-4" onClick={simular}>
         <Sparkles size={16} /> Simular nueva actuación en vivo
       </button>
       <div className="mt-4 space-y-2">

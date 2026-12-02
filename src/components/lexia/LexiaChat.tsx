@@ -229,25 +229,25 @@ export function LexiaChat({
       <Conversation className="min-h-0 flex-1">
         <ConversationContent className="mx-auto w-full max-w-3xl gap-6 p-4 sm:p-6">
           {messages.length === 0 && (
-            <div className="flex min-h-56 flex-col items-center justify-center text-center sm:min-h-72">
+            <div className="flex flex-col items-center justify-start text-center sm:min-h-72 sm:justify-center">
               <img
                 src={emblem}
                 alt="Emblema de Lexia"
                 width={68}
                 height={68}
-                className="mb-5 h-16 w-16 rounded-[14px] border border-silver/60 shadow-md"
+                className="mb-2 h-11 w-11 rounded-[12px] border border-silver/60 shadow-md sm:mb-5 sm:h-16 sm:w-16 sm:rounded-[14px]"
               />
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-kicker">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-kicker sm:text-[11px] sm:tracking-[0.22em]">
                 Derecho paraguayo · www.lexiapy.com
               </p>
-              <h1 className="font-display mt-2.5 text-4xl font-semibold text-navy">
+              <h1 className="font-display mt-1.5 text-[28px] font-semibold leading-tight text-navy sm:mt-2.5 sm:text-4xl">
                 ¿Qué necesitás resolver?
               </h1>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 max-w-md text-xs leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">
                 Consultas, normas y procedimientos, con fundamentos verificables y supervisión
                 humana.
               </p>
-              <div className="mt-6 grid w-full gap-2.5 sm:grid-cols-2">
+              <div className="mt-3.5 grid w-full gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-2.5">
                 {[
                   "¿Qué establece el Código del Trabajo sobre despido sin causa?",
                   "¿Qué ley regula los contratos de alquiler en Paraguay?",
@@ -257,7 +257,7 @@ export function LexiaChat({
                   <Button
                     key={q}
                     variant="outline"
-                    className="h-auto min-h-12 justify-start whitespace-normal rounded-[12px] border-border bg-card px-4 py-3 text-left text-xs shadow-xs transition-all hover:border-silver hover:bg-muted"
+                    className="h-auto min-h-10 justify-start whitespace-normal rounded-[11px] border-border bg-card px-3 py-2 text-left text-xs shadow-xs transition-all hover:border-silver hover:bg-muted sm:min-h-12 sm:rounded-[12px] sm:px-4 sm:py-3"
                     onClick={() => {
                       setInput(q);
                       textarea.current?.focus();
