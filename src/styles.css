@@ -9,13 +9,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * LEX IA PY design system — navy + gold editorial legal palette.
- * Fraunces (display) + Public Sans (body). All colors are oklch tokens.
+ * LEX IA PY design system — navy profundo + plata cromada + blanco.
+ * Cormorant Garamond (display) + Manrope (body). Light (day) & Dark (night) modes.
  */
 
 @theme inline {
-  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -65,6 +65,9 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-gold-foreground: var(--gold-foreground);
+  --color-silver: var(--silver);
+  --color-silver-light: var(--silver-light);
+  --color-silver-dark: var(--silver-dark);
   --color-kicker: var(--kicker);
   --color-success: var(--success);
   --color-tint-blue: var(--tint-blue);
@@ -79,93 +82,118 @@
 :root {
   --radius: 0.75rem;
 
-  --navy: oklch(0.279 0.058 250);
-  --navy-foreground: oklch(1 0 0);
-  --link: oklch(0.404 0.094 252.9);
-  --gold: oklch(0.747 0.089 82.4);
-  --gold-soft: oklch(0.868 0.059 87.5);
-  --gold-foreground: oklch(0.196 0.03 85.8);
-  --kicker: oklch(0.564 0.107 74.5);
-  --success: oklch(0.516 0.102 165.8);
-  --tint-blue: oklch(0.96 0.008 253.9);
-  --tint-green: oklch(0.963 0.012 145.5);
-  --tint-warm: oklch(0.969 0.028 79.5);
-  --tint-cream: oklch(0.98 0.022 87.1);
-  --paper: oklch(0.996 0.008 98.9);
-  --chip: oklch(0.953 0.011 252.1);
-  --track: oklch(0.936 0.009 264.5);
-  --shadow-card: 0 8px 24px color-mix(in oklab, var(--navy) 7%, transparent);
+  /* Core institutional navy, chrome silver & white palette */
+  --navy-950: #081221;
+  --navy-900: #0c1b31;
+  --navy-800: #122644;
+  --navy-700: #1b3660;
+  --silver: #c0c0c0;
+  --silver-light: #e5e7eb;
+  --silver-dark: #8a9099;
+  --chrome-gradient: linear-gradient(135deg, #f7f8fa 0%, #c0c0c0 52%, #9aa1ab 100%);
+  --navy-gradient: linear-gradient(145deg, #081221 0%, #0c1b31 55%, #122644 100%);
 
-  /* Module identity colors */
-  --module-1: oklch(0.404 0.094 252.9);
-  --module-2: oklch(0.279 0.058 250);
-  --module-3: oklch(0.516 0.102 165.8);
-  --module-4: oklch(0.455 0.093 64.4);
-  --module-5: oklch(0.434 0.129 24.3);
-  --module-6: oklch(0.393 0.09 152.5);
-  --module-7: oklch(0.399 0.128 278.9);
-  --module-8: oklch(0.419 0.135 319.3);
-  --module-9: oklch(0.486 0.081 212.2);
-  --module-10: oklch(0.364 0.049 244);
-  --module-11: oklch(0.418 0.11 0);
-  --module-12: oklch(0.375 0.067 150.9);
+  --navy: #081221;
+  --navy-foreground: #ffffff;
+  --link: #122644;
+  /* Legacy accent aliases strictly mapped to cool chrome silver (zero gold/cream) */
+  --gold: #c0c0c0;
+  --gold-soft: #d5d9e0;
+  --gold-foreground: #081221;
+  --kicker: #1b3660;
+  --success: #16654d;
+  --tint-blue: #eef2f7;
+  --tint-green: #eaf4f0;
+  --tint-warm: #f1f3f7;
+  --tint-cream: #f7f8fa;
+  --paper: #ffffff;
+  --chip: #edf0f5;
+  --track: #dde2ea;
+  --shadow-card: 0 10px 28px rgba(8, 18, 33, 0.08);
 
-  --background: oklch(0.967 0.003 264.5);
-  --foreground: oklch(0.239 0.032 252.9);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.239 0.032 252.9);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.239 0.032 252.9);
-  --primary: oklch(0.279 0.058 250);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.008 253.9);
-  --secondary-foreground: oklch(0.279 0.058 250);
-  --muted: oklch(0.967 0.003 264.5);
-  --muted-foreground: oklch(0.544 0.035 265.1);
-  --accent: oklch(0.747 0.089 82.4);
-  --accent-foreground: oklch(0.196 0.03 85.8);
-  --destructive: oklch(0.5 0.182 29.5);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.908 0.01 252.8);
-  --input: oklch(0.908 0.01 252.8);
-  --ring: oklch(0.404 0.094 252.9);
-  --chart-1: oklch(0.404 0.094 252.9);
-  --chart-2: oklch(0.516 0.102 165.8);
-  --chart-3: oklch(0.747 0.089 82.4);
-  --chart-4: oklch(0.434 0.129 24.3);
-  --chart-5: oklch(0.419 0.135 319.3);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.239 0.032 252.9);
-  --sidebar-primary: oklch(0.279 0.058 250);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.96 0.008 253.9);
-  --sidebar-accent-foreground: oklch(0.279 0.058 250);
-  --sidebar-border: oklch(0.908 0.01 252.8);
-  --sidebar-ring: oklch(0.404 0.094 252.9);
+  /* Module identity accents — cool institutional navy & steel spectrum */
+  --module-1: #081221;
+  --module-2: #0c1b31;
+  --module-3: #122644;
+  --module-4: #1b3660;
+  --module-5: #233f6b;
+  --module-6: #163052;
+  --module-7: #0f223d;
+  --module-8: #1a3357;
+  --module-9: #27456f;
+  --module-10: #132948;
+  --module-11: #0d1d35;
+  --module-12: #1d3962;
+
+  --background: #f7f8fa;
+  --foreground: #081221;
+  --card: #ffffff;
+  --card-foreground: #081221;
+  --popover: #ffffff;
+  --popover-foreground: #081221;
+  --primary: #081221;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f6;
+  --secondary-foreground: #0c1b31;
+  --muted: #f0f2f6;
+  --muted-foreground: #475569;
+  --accent: #e5e7eb;
+  --accent-foreground: #081221;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #d9dfe8;
+  --input: #cfd6e1;
+  --ring: #1b3660;
+  --chart-1: #081221;
+  --chart-2: #1b3660;
+  --chart-3: #8a9099;
+  --chart-4: #122644;
+  --chart-5: #c0c0c0;
+  --sidebar: #081221;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #e5e7eb;
+  --sidebar-primary-foreground: #081221;
+  --sidebar-accent: #122644;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(192, 192, 192, 0.2);
+  --sidebar-ring: #c0c0c0;
 }
 
 .dark {
-  --gold: oklch(0.812 0.075 83.4);
-  --link: oklch(0.78 0.08 252.9);
-  --tint-blue: oklch(0.3 0.05 253);
-  --tint-green: oklch(0.3 0.04 160);
-  --tint-warm: oklch(0.32 0.04 80);
-  --tint-cream: oklch(0.3 0.03 85);
-  --paper: oklch(0.264 0.051 253.2);
-  --chip: oklch(0.372 0.056 252.2);
-  --track: oklch(0.372 0.056 252.2);
-  --background: oklch(0.203 0.034 256.4);
-  --foreground: oklch(0.956 0.007 247.9);
-  --card: oklch(0.264 0.051 253.2);
-  --card-foreground: oklch(0.956 0.007 247.9);
-  --popover: oklch(0.264 0.051 253.2);
-  --popover-foreground: oklch(0.956 0.007 247.9);
-  --secondary: oklch(0.3 0.05 253);
-  --secondary-foreground: oklch(0.956 0.007 247.9);
-  --muted: oklch(0.264 0.051 253.2);
-  --muted-foreground: oklch(0.767 0.025 250.1);
-  --border: oklch(0.372 0.056 252.2);
-  --input: oklch(0.372 0.056 252.2);
+  --gold: #c0c0c0;
+  --gold-soft: #8a9099;
+  --gold-foreground: #081221;
+  --kicker: #c0c0c0;
+  --link: #e5e7eb;
+  --success: #52c49c;
+  --tint-blue: rgba(27, 54, 96, 0.55);
+  --tint-green: rgba(22, 101, 77, 0.36);
+  --tint-warm: rgba(18, 38, 68, 0.72);
+  --tint-cream: rgba(18, 38, 68, 0.68);
+  --paper: #0c1b31;
+  --chip: rgba(192, 192, 192, 0.14);
+  --track: rgba(192, 192, 192, 0.22);
+  --shadow-card: 0 14px 36px rgba(2, 6, 14, 0.55);
+
+  --background: #081221;
+  --foreground: #f7f8fa;
+  --card: #0c1b31;
+  --card-foreground: #f7f8fa;
+  --popover: #0c1b31;
+  --popover-foreground: #f7f8fa;
+  --primary: #e5e7eb;
+  --primary-foreground: #081221;
+  --secondary: #122644;
+  --secondary-foreground: #f7f8fa;
+  --muted: #122644;
+  --muted-foreground: #c0c6d0;
+  --accent: #1b3660;
+  --accent-foreground: #ffffff;
+  --destructive: #ef5350;
+  --destructive-foreground: #081221;
+  --border: rgba(192, 192, 192, 0.24);
+  --input: rgba(192, 192, 192, 0.28);
+  --ring: #c0c0c0;
 }
 
 @layer base {
@@ -179,9 +207,16 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
   .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .dark .text-navy {
+    color: #f7f8fa;
   }
   input:not([type="checkbox"]):not([type="range"]),
   select,
@@ -233,6 +268,7 @@
     font-weight: 700;
     background: var(--chip);
     color: var(--link);
+    border: 1px solid color-mix(in oklab, var(--silver) 35%, transparent);
   }
   .pill {
     border: 1px solid var(--color-border);
@@ -248,6 +284,11 @@
     background: var(--navy);
     color: var(--navy-foreground);
     border-color: var(--navy);
+  }
+  .dark .pill[data-active="true"] {
+    background: var(--chrome-gradient);
+    color: #081221;
+    border-color: #e5e7eb;
   }
   .btn {
     border: 0;
@@ -271,12 +312,19 @@
     transform: translateY(1px);
   }
   .btn-gold {
-    background: var(--gold);
-    color: var(--gold-foreground);
+    background: var(--chrome-gradient);
+    color: #081221;
+    border: 1px solid rgba(192, 192, 192, 0.75);
   }
   .btn-navy {
-    background: var(--navy);
+    background: var(--navy-gradient);
     color: var(--navy-foreground);
+    border: 1px solid rgba(192, 192, 192, 0.25);
+  }
+  .dark .btn-navy {
+    background: var(--chrome-gradient);
+    color: #081221;
+    border: 1px solid rgba(229, 231, 235, 0.55);
   }
   .btn-line {
     background: transparent;
@@ -303,6 +351,227 @@
     line-height: 1.5;
     font-weight: 600;
   }
+
+  /* Architectural Day/Night Photography Surfaces */
+  .lexia-photo-banner,
+  .lexia-photo-card,
+  .lexia-photo-panel,
+  .lexia-photo-navy,
+  .lexia-photo-footer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .lexia-photo-banner::before,
+  .lexia-photo-card::before,
+  .lexia-photo-panel::before,
+  .lexia-photo-navy::before,
+  .lexia-photo-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--photo-light);
+    background-size: cover;
+    background-position: var(--photo-pos, center);
+    background-repeat: no-repeat;
+    transition:
+      transform 0.45s ease,
+      filter 0.3s ease;
+  }
+
+  .dark .lexia-photo-banner::before,
+  .dark .lexia-photo-card::before,
+  .dark .lexia-photo-panel::before,
+  .dark .lexia-photo-navy::before,
+  .dark .lexia-photo-footer::before {
+    background-image: var(--photo-dark);
+  }
+
+  .lexia-photo-banner::after,
+  .lexia-photo-card::after,
+  .lexia-photo-panel::after,
+  .lexia-photo-navy::after,
+  .lexia-photo-footer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: background 0.25s ease;
+  }
+
+  /* Section title & hero architectural banners */
+  .lexia-photo-banner {
+    border-radius: 18px;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+  .lexia-photo-banner::after {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(247, 248, 250, 0.8) 54%,
+      rgba(247, 248, 250, 0.56) 100%
+    );
+  }
+  .dark .lexia-photo-banner::after {
+    background: linear-gradient(
+      110deg,
+      rgba(8, 18, 33, 0.88) 0%,
+      rgba(12, 27, 49, 0.76) 54%,
+      rgba(18, 38, 68, 0.54) 100%
+    );
+  }
+
+  /* Interactive / visual cards (modules, quick-access, services, sources, pricing) */
+  .lexia-photo-card {
+    border-color: color-mix(in oklab, var(--silver-dark) 35%, var(--color-border));
+  }
+  .lexia-photo-card::after {
+    background: linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(247, 248, 250, 0.88) 54%,
+      rgba(255, 255, 255, 0.93) 100%
+    );
+  }
+  .lexia-photo-card:hover::before {
+    transform: scale(1.03);
+  }
+  .lexia-photo-card:hover::after {
+    background: linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(247, 248, 250, 0.84) 54%,
+      rgba(255, 255, 255, 0.9) 100%
+    );
+  }
+  .dark .lexia-photo-card::after {
+    background: linear-gradient(
+      158deg,
+      rgba(8, 18, 33, 0.76) 0%,
+      rgba(12, 27, 49, 0.85) 54%,
+      rgba(18, 38, 68, 0.88) 100%
+    );
+  }
+  .dark .lexia-photo-card:hover::after {
+    background: linear-gradient(
+      158deg,
+      rgba(8, 18, 33, 0.68) 0%,
+      rgba(12, 27, 49, 0.8) 54%,
+      rgba(18, 38, 68, 0.84) 100%
+    );
+  }
+
+  /* Dense working panels (chat, calculators, forms, admin, voice) */
+  .lexia-photo-panel::after {
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(247, 248, 250, 0.92) 55%,
+      rgba(255, 255, 255, 0.95) 100%
+    );
+  }
+  .dark .lexia-photo-panel::after {
+    background: linear-gradient(
+      165deg,
+      rgba(8, 18, 33, 0.84) 0%,
+      rgba(12, 27, 49, 0.9) 55%,
+      rgba(12, 27, 49, 0.94) 100%
+    );
+  }
+
+  /* Signature deep-navy card with architectural photo (e.g. Miembro Fundador) */
+  .lexia-photo-navy {
+    color: #ffffff;
+    border: 1px solid rgba(192, 192, 192, 0.35);
+  }
+  .lexia-photo-navy::after {
+    background: linear-gradient(
+      155deg,
+      rgba(12, 27, 49, 0.78) 0%,
+      rgba(8, 18, 33, 0.88) 60%,
+      rgba(8, 18, 33, 0.93) 100%
+    );
+  }
+  .dark .lexia-photo-navy::after {
+    background: linear-gradient(
+      155deg,
+      rgba(8, 18, 33, 0.72) 0%,
+      rgba(12, 27, 49, 0.84) 60%,
+      rgba(8, 18, 33, 0.92) 100%
+    );
+  }
+
+  /* Footer with daytime natural veil in Light Mode & midnight architectural veil in Dark Mode */
+  .lexia-photo-footer {
+    border-radius: 18px;
+    border: 1px solid var(--color-border);
+    color: #081221;
+    box-shadow: var(--shadow-card);
+  }
+  .lexia-photo-footer::after {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(247, 248, 250, 0.91) 52%,
+      rgba(236, 240, 246, 0.95) 100%
+    );
+  }
+  .dark .lexia-photo-footer {
+    color: #f7f8fa;
+    border-color: rgba(192, 192, 192, 0.28);
+  }
+  .dark .lexia-photo-footer::after {
+    background: linear-gradient(
+      160deg,
+      rgba(8, 18, 33, 0.82) 0%,
+      rgba(12, 27, 49, 0.9) 55%,
+      rgba(8, 18, 33, 0.95) 100%
+    );
+  }
+
+  /* Theme switcher segmented pill */
+  .lexia-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-muted);
+  }
+  .lexia-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .lexia-theme-btn:hover {
+    color: var(--color-foreground);
+  }
+  .lexia-theme-btn[data-active="true"] {
+    background: var(--navy);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(8, 18, 33, 0.2);
+  }
+  .dark .lexia-theme-btn[data-active="true"] {
+    background: var(--chrome-gradient);
+    color: #081221;
+  }
 }
 
 /* Platform shell adapted from the supplied autonomous preview. */
@@ -318,7 +587,8 @@
   align-items: center;
   gap: 12px;
   padding: 0 20px;
-  background: var(--card);
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 .lexia-sidebar {
@@ -327,8 +597,9 @@
   width: 260px;
   z-index: 50;
   padding: 24px 16px;
-  background: var(--navy);
+  background: var(--navy-gradient);
   color: var(--navy-foreground);
+  border-right: 1px solid rgba(192, 192, 192, 0.18);
   overflow-y: auto;
   transform: translateX(-100%);
   transition: transform 0.2s;
@@ -360,7 +631,7 @@
   color: var(--navy-foreground);
 }
 .lexia-nav-link.active {
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--silver);
   padding-left: 9px;
 }
 .lexia-sidebar .professional-view .lexia-nav-link {
@@ -383,8 +654,9 @@
   min-height: 480px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 18px;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 .lexia-composer textarea {
   box-shadow: none;
@@ -400,7 +672,8 @@
 }
 .lexia-composer [data-slot="input-group"] {
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--card) 92%, transparent);
 }
 .lexia-composer [data-slot="input-group-addon"] {
   padding: 8px 12px;

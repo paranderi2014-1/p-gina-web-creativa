@@ -9,6 +9,7 @@ import { HonorariosDemo } from "@/components/lexia/demos/HonorariosDemo";
 import { EXTRA_SERVICES } from "@/lib/lexia-services";
 import { Button } from "@/components/ui/button";
 import { ModuleGrid } from "@/components/lexia/ModuleGrid";
+import { getServicePhotoKey, photoSurfaceStyle, type PhotoKey } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -41,7 +42,7 @@ function Inicio() {
       <section className="mt-8" aria-label="Honorarios LEX IA en vivo">
         <HonorariosDemo />
       </section>
-      <section className="mt-8">
+      <section className="lexia-photo-banner mt-8 p-5 sm:p-6" style={photoSurfaceStyle("palacio")}>
         <p className="text-xs font-bold uppercase text-kicker">Acceso rápido · LEX IA PY</p>
         <h2 className="font-display mt-2 text-2xl font-bold text-navy">
           Tu espacio jurídico, en un solo lugar.
@@ -56,28 +57,33 @@ function Inicio() {
               to: "/asistente",
               label: "Consultar a Lexia",
               description: "Investigación jurídica y fuentes oficiales",
+              photo: "biblioteca" as PhotoKey,
             },
             {
               to: "/documentos",
               label: "Documentos LEX IA",
               description: "Contratos, notas y escritos guiados",
+              photo: "despacho" as PhotoKey,
             },
             {
               to: "/jurisprudencia",
               label: "Legislación LEX IA",
               description: "Normas y jurisprudencia paraguayas",
+              photo: "justicia" as PhotoKey,
             },
             {
               to: "/calculadoras",
               label: "Calculadoras LEX IA",
               description: "Honorarios, liquidación e intereses",
+              photo: "recepcion" as PhotoKey,
             },
           ].map((item) => (
             <Button
               key={item.to}
               asChild
               variant="outline"
-              className="h-auto justify-start whitespace-normal p-4"
+              className="lexia-photo-card h-auto justify-start whitespace-normal rounded-xl p-4"
+              style={photoSurfaceStyle(item.photo)}
             >
               <Link to={item.to}>
                 <span>
@@ -115,20 +121,22 @@ function Inicio() {
       </section>
 
       <section className="mt-10">
-        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
-          Los 12 Módulos
-        </p>
-        <h2 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
-          Todo el estudio, en una sola plataforma
-        </h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          Elige un Módulo para ver sus funciones, su fundamento legal y su demo en vivo.
-        </p>
+        <div className="lexia-photo-banner p-5 sm:p-6" style={photoSurfaceStyle("recepcion")}>
+          <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
+            Los 12 Módulos
+          </p>
+          <h2 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
+            Todo el estudio, en una sola plataforma
+          </h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Elige un Módulo para ver sus funciones, su fundamento legal y su demo en vivo.
+          </p>
+        </div>
         <ModuleGrid modules={filtrados} />
       </section>
 
       <section className="mt-10 grid gap-4 lg:grid-cols-2">
-        <div className="border-t pt-5">
+        <div className="card lexia-photo-card p-5" style={photoSurfaceStyle("justicia")}>
           <h2 className="text-xl font-bold">Protocolo LEX IA</h2>
           <ul className="small mt-3 space-y-2">
             {PROTOCOLO.map((p) => (
@@ -139,7 +147,7 @@ function Inicio() {
             ))}
           </ul>
         </div>
-        <div className="border-t pt-5">
+        <div className="card lexia-photo-card p-5" style={photoSurfaceStyle("biblioteca")}>
           <h2 className="text-xl font-bold">Legislación citada en toda la web</h2>
           <p className="small mt-3 leading-relaxed text-muted-foreground">{LEGISLACION_CITADA}</p>
           <Link to="/fuentes" className="btn btn-line mt-4">
@@ -156,7 +164,8 @@ function Inicio() {
             <Link
               key={service.slug}
               to={`/${service.slug}`}
-              className="rounded-md border bg-card p-4"
+              className="card lexia-photo-card block p-4 transition-shadow hover:shadow-lg"
+              style={photoSurfaceStyle(getServicePhotoKey(service.slug))}
             >
               <h3 className="font-bold">{service.title}</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">

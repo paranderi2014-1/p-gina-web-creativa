@@ -4,6 +4,7 @@ import { formatGs } from "@/lib/lexia-calc";
 import { FAQ } from "@/lib/lexia-data";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/precios")({
   head: () =>
@@ -22,9 +23,13 @@ function Precios() {
         kicker="Precios en guaraníes"
         title="Precios claros, con IVA incluido"
         sub="Elige el plan del estudio. Sin sorpresas: cada plan indica qué Módulo incluye."
+        photo="recepcion"
       />
       <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <div className="card flex flex-col p-5">
+        <div
+          className="card lexia-photo-card flex flex-col p-5"
+          style={photoSurfaceStyle("despacho")}
+        >
           <p className="font-bold">Honorarios Pro</p>
           <p className="kpi mt-2">
             {formatGs(99000)}
@@ -45,10 +50,13 @@ function Precios() {
             Probar Honorarios
           </Link>
         </div>
-        <div className="card relative flex flex-col !border-gold p-5 ring-2 ring-gold-soft">
-          <span className="chip absolute -top-3 right-4 !bg-gold !text-gold-foreground">
-            Más elegido
-          </span>
+        <div
+          className="card lexia-photo-card relative flex flex-col !border-gold p-5 ring-2 ring-gold-soft"
+          style={photoSurfaceStyle("justicia")}
+        >
+          <div className="mb-2 flex justify-end">
+            <span className="chip !bg-gold !text-gold-foreground">Más elegido</span>
+          </div>
           <p className="font-bold">Jurisprudencia Profesional</p>
           <p className="kpi mt-2">
             {formatGs(99000)}
@@ -69,7 +77,10 @@ function Precios() {
             Probar Jurisprudencia
           </Link>
         </div>
-        <div className="card flex flex-col !border-navy bg-navy p-5 text-navy-foreground">
+        <div
+          className="card lexia-photo-navy flex flex-col p-5"
+          style={photoSurfaceStyle("palacio")}
+        >
           <p className="font-bold">Miembro Fundador</p>
           <p className="kpi mt-2">{formatGs(1290000)}</p>
           <p className="small opacity-80">Pago único • Acceso vitalicio • IVA incluido.</p>
@@ -89,7 +100,7 @@ function Precios() {
         </div>
       </div>
 
-      <div className="card mt-6 p-5">
+      <div className="card lexia-photo-panel mt-6 p-5" style={photoSurfaceStyle("biblioteca")}>
         <h2 className="text-xl font-bold">Preguntas frecuentes</h2>
         <div className="mt-3 space-y-2">
           {FAQ.map(([q, a], i) => (

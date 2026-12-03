@@ -22,6 +22,7 @@ function Jurisprudencia() {
         kicker="Jurisprudencia"
         title="Busca fallos con fuente trazable"
         sub="Consulta directa a la jurisprudencia oficial de la CSJ. Cada resultado conserva su ficha y documento original."
+        photo="justicia"
       />
       <div className="mt-6">
         <JurisprudenciaDemo />

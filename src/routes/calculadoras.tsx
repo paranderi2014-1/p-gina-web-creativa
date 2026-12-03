@@ -5,6 +5,7 @@ import { ComplianceDemo, EjecutivosDemo, HonorariosDemo } from "@/components/lex
 import { EXTRA_CALCULATORS } from "@/lib/lexia-services";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/calculadoras")({
   head: () =>
@@ -22,13 +23,14 @@ function Calculadoras() {
         kicker="Calculadoras"
         title="Calcula en vivo, con fundamento y fuente"
         sub="Honorarios, liquidación laboral, intereses ejecutivos y multas MTESS. Cada resultado muestra el artículo aplicable."
+        photo="despacho"
       />
       <div className="mt-6 space-y-5">
         <HonorariosDemo />
         <EjecutivosDemo />
         <ComplianceDemo />
       </div>
-      <section className="mt-8 border-t pt-5">
+      <section className="card lexia-photo-panel mt-8 p-5" style={photoSurfaceStyle("recepcion")}>
         <h2 className="font-display text-xl font-bold text-navy">Cálculos y PDF LEX IA</h2>
         <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
           {EXTRA_CALCULATORS.map((c) => (

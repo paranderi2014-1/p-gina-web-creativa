@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { LexModule } from "@/lib/lexia-data";
+import { getModulePhotoKey, photoSurfaceStyle } from "@/lib/lexia-media";
 import { MODULE_ICONS } from "./shared";
 
 export function ModuleGrid({ modules }: { modules: LexModule[] }) {
@@ -16,10 +17,14 @@ export function ModuleGrid({ modules }: { modules: LexModule[] }) {
       {modules.map((m) => {
         const Icon = MODULE_ICONS[m.icon];
         return (
-          <article key={m.id} className="card flex flex-col p-4 transition-shadow hover:shadow-lg">
+          <article
+            key={m.id}
+            className="card lexia-photo-card flex flex-col p-4 transition-shadow hover:shadow-lg"
+            style={photoSurfaceStyle(getModulePhotoKey(m.id))}
+          >
             <div className="flex justify-between">
               <span
-                className="grid h-11 w-11 place-items-center rounded-xl text-navy-foreground"
+                className="grid h-11 w-11 place-items-center rounded-xl text-navy-foreground ring-1 ring-silver/35"
                 style={{ background: `var(--module-${m.id})` }}
               >
                 <Icon size={20} />

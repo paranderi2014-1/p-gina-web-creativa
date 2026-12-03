@@ -5,6 +5,7 @@ import { MODULES, getModule, getSource } from "@/lib/lexia-data";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
 import { ModuleDemo } from "@/components/lexia/demos";
+import { getModulePhotoKey, photoSurfaceStyle } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/modulos")({
   validateSearch: (search: Record<string, unknown>): { m?: number } => {
@@ -36,6 +37,7 @@ function Modulos() {
         kicker="Módulos LEX IA"
         title="Los 12 Módulos, sin omitir ninguno"
         sub="Cada Módulo tiene su lista completa de funciones, su fundamento legal y una demo interactiva. Usa el buscador para filtrar."
+        photo="palacio"
       />
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
         <input
@@ -66,7 +68,10 @@ function Modulos() {
         )}
       </div>
 
-      <div className="card mt-4 p-4 sm:p-6">
+      <div
+        className="card lexia-photo-panel mt-4 p-4 sm:p-6"
+        style={photoSurfaceStyle(getModulePhotoKey(actual.id))}
+      >
         <div className="flex flex-wrap justify-between gap-3">
           <div>
             <p className="text-[12px] font-extrabold tracking-widest text-kicker">

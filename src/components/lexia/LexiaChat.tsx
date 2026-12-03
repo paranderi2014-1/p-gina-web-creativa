@@ -28,6 +28,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { createThread } from "@/lib/lexia-chat.functions";
 import { isOfficialUrl, streamEventSchema } from "@/lib/lexia-chat";
 import { SOURCES } from "@/lib/lexia-data";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 import { useLexiaAuth } from "./AuthProvider";
 import emblem from "@/assets/lexia-emblem.jpg";
 import { Copy } from "lucide-react";
@@ -195,10 +196,21 @@ export function LexiaChat({
     };
   }, [threadId, user]);
   return (
-    <section className="lexia-chat" aria-label="Chat Lexia" data-client-ready={ready}>
-      <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
+    <section
+      className="lexia-chat lexia-photo-panel"
+      style={photoSurfaceStyle("biblioteca")}
+      aria-label="Chat Lexia"
+      data-client-ready={ready}
+    >
+      <div className="flex items-center justify-between gap-3 border-b bg-card/70 px-4 py-3 backdrop-blur-sm sm:px-6">
         <div className="flex items-center gap-3">
-          <img src={emblem} alt="" width={40} height={40} className="h-10 w-10 rounded-md" />
+          <img
+            src={emblem}
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-md ring-1 ring-silver/40"
+          />
           <div>
             <h2 className="font-display text-lg font-bold text-navy">
               Lexia{" "}
@@ -229,7 +241,7 @@ export function LexiaChat({
                 alt="Emblema de Lexia"
                 width={68}
                 height={68}
-                className="mb-5 h-16 w-16 rounded-md"
+                className="mb-5 h-16 w-16 rounded-md ring-1 ring-silver/45"
               />
               <p className="text-xs font-bold uppercase tracking-widest text-kicker">
                 Derecho paraguayo · www.lexiapy.com
@@ -251,7 +263,7 @@ export function LexiaChat({
                   <Button
                     key={q}
                     variant="outline"
-                    className="h-auto min-h-12 whitespace-normal text-left text-xs"
+                    className="h-auto min-h-12 whitespace-normal bg-card/80 text-left text-xs backdrop-blur-sm"
                     onClick={() => {
                       setInput(q);
                       textarea.current?.focus();

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
 import { VigilanciaDemo } from "@/components/lexia/demos";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/vigilancia")({
   head: () =>
@@ -26,11 +27,12 @@ function Vigilancia() {
         kicker="Vigilancia CSJ"
         title="Tus expedientes, vigilados tres veces al día"
         sub="Monitoreo 7:01, 9:30 y 13:01. Prueba 14 días hasta 10 expedientes."
+        photo="palacio"
       />
       <div className="mt-6">
         <VigilanciaDemo />
       </div>
-      <div className="card mt-4 p-5">
+      <div className="card lexia-photo-panel mt-4 p-5" style={photoSurfaceStyle("biblioteca")}>
         <h2 className="font-bold">Cómo funciona</h2>
         <ol className="small mt-2 list-decimal space-y-1 pl-5">
           {PASOS.map((p) => (

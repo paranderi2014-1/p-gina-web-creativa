@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getSource, type ModuleIconKey } from "@/lib/lexia-data";
+import { photoSurfaceStyle, type PhotoKey } from "@/lib/lexia-media";
 
 export const MODULE_ICONS: Record<ModuleIconKey, LucideIcon> = {
   calculator: Calculator,
@@ -38,18 +39,24 @@ export function SectionTitle({
   kicker,
   title,
   sub,
+  photo = "palacio",
 }: {
   kicker: string;
   title: string;
   sub?: string;
+  photo?: PhotoKey;
 }) {
   return (
-    <div className="max-w-3xl">
-      <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">{kicker}</p>
-      <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
-        {title}
-      </h1>
-      {sub && <p className="mt-3 leading-relaxed text-muted-foreground">{sub}</p>}
+    <div className="lexia-photo-banner p-5 sm:p-7" style={photoSurfaceStyle(photo)}>
+      <div className="max-w-3xl">
+        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
+          {kicker}
+        </p>
+        <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
+          {title}
+        </h1>
+        {sub && <p className="mt-3 leading-relaxed text-muted-foreground">{sub}</p>}
+      </div>
     </div>
   );
 }
@@ -78,15 +85,17 @@ export function DemoCard({
   title,
   icon,
   aside,
+  photo = "despacho",
   children,
 }: {
   title: string;
   icon?: ReactNode;
   aside?: ReactNode;
+  photo?: PhotoKey;
   children: ReactNode;
 }) {
   return (
-    <div className="card p-4 sm:p-6">
+    <div className="card lexia-photo-panel p-4 sm:p-6" style={photoSurfaceStyle(photo)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {icon}

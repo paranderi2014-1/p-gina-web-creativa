@@ -22,9 +22,13 @@ import {
   LogOut,
   Grid2X2,
   ShieldCheck,
+  Sun,
+  Moon,
+  Monitor,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLexiaAuth } from "./AuthProvider";
+import { useLexiaTheme, type ThemePreference } from "./ThemeProvider";
 import { supabase } from "@/integrations/supabase/client";
 import emblem from "@/assets/lexia-emblem.jpg";
 export const NAV = [
@@ -51,8 +55,14 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState("general");
   const { user } = useLexiaAuth();
+  const { theme, setTheme } = useLexiaTheme();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const themeOptions: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
+    { value: "light", label: "Claro", icon: Sun },
+    { value: "dark", label: "Oscuro", icon: Moon },
+    { value: "system", label: "Auto", icon: Monitor },
+  ];
   return (
     <>
       <header className="lexia-topbar">
@@ -72,7 +82,7 @@ export function SiteHeader() {
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8 rounded-md lg:hidden"
+            className="h-8 w-8 rounded-md ring-1 ring-silver/40 lg:hidden"
           />
           <span className="font-display text-base font-bold text-navy">LEX IA PY</span>
           <span className="hidden text-xs text-muted-foreground sm:inline">
@@ -80,6 +90,27 @@ export function SiteHeader() {
           </span>
         </Link>
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="lexia-theme-toggle" role="group" aria-label="Modo visual">
+            {themeOptions.map((opt) => {
+              const Icon = opt.icon;
+              const active = theme === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  className="lexia-theme-btn"
+                  data-active={active}
+                  aria-pressed={active}
+                  aria-label={`Modo ${opt.label.toLowerCase()}`}
+                  title={`Modo ${opt.label}`}
+                  onClick={() => setTheme(opt.value)}
+                >
+                  <Icon size={14} />
+                  <span className="hidden sm:inline">{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
           {user ? (
             <Button
               variant="ghost"
@@ -117,7 +148,7 @@ export function SiteHeader() {
             alt="LEX IA PY"
             width={44}
             height={44}
-            className="h-11 w-11 rounded-md"
+            className="h-11 w-11 rounded-md ring-1 ring-silver/40"
           />
           <span>
             <b className="font-display block text-xl">LEX IA PY</b>

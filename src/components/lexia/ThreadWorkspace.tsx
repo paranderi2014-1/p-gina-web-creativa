@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { LexiaChat } from "./LexiaChat";
 import { threadOptions, threadsOptions, deleteThread } from "@/lib/lexia-chat.functions";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 
 export function ThreadWorkspace({ id }: { id: string }) {
   const { data } = useSuspenseQuery(threadOptions(id));
@@ -15,7 +16,10 @@ export function ThreadWorkspace({ id }: { id: string }) {
   const navigate = useNavigate();
   return (
     <div className="py-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div
+        className="lexia-photo-banner mb-4 flex items-center justify-between gap-3 p-4 sm:p-5"
+        style={photoSurfaceStyle("biblioteca")}
+      >
         <div>
           <p className="text-xs font-bold uppercase text-kicker">Consultas LEX IA</p>
           <h1 className="font-display mt-1 text-2xl font-bold text-navy break-words">
@@ -30,7 +34,11 @@ export function ThreadWorkspace({ id }: { id: string }) {
         </Button>
       </div>
       <div className="thread-workspace">
-        <aside className="thread-list" aria-label="Tus conversaciones">
+        <aside
+          className="thread-list card lexia-photo-panel p-3"
+          style={photoSurfaceStyle("despacho")}
+          aria-label="Tus conversaciones"
+        >
           <p className="mb-3 text-xs font-bold uppercase text-muted-foreground">
             Tus conversaciones
           </p>
