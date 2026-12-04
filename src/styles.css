@@ -215,9 +215,6 @@
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
-  .dark .text-navy {
-    color: #f7f8fa;
-  }
   input:not([type="checkbox"]):not([type="range"]),
   select,
   textarea {
@@ -739,7 +736,12 @@
 }
 @media (max-width: 640px) {
   .lexia-topbar {
-    padding: 0 12px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .lexia-theme-btn {
+    height: 26px;
+    padding: 0 6px;
   }
   .lexia-chat {
     min-height: 490px;
@@ -776,4 +778,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Ensure institutional navy headings switch to crisp light ink in dark mode */
+.dark .text-navy {
+  color: #f7f8fa;
 }

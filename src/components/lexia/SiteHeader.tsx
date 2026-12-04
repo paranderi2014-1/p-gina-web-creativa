@@ -84,7 +84,9 @@ export function SiteHeader() {
             height={32}
             className="h-8 w-8 rounded-md ring-1 ring-silver/40 lg:hidden"
           />
-          <span className="font-display text-base font-bold text-navy">LEX IA PY</span>
+          <span className="font-display whitespace-nowrap text-base font-bold text-navy">
+            LEX IA PY
+          </span>
           <span className="hidden text-xs text-muted-foreground sm:inline">
             / Derecho paraguayo
           </span>
