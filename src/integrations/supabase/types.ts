@@ -72,6 +72,7 @@ export type Database = {
           number: string
           official_url: string
           people: string
+          pruebas: string
           risk: string
           status: string
           summary: string
@@ -88,6 +89,7 @@ export type Database = {
           number?: string
           official_url?: string
           people?: string
+          pruebas?: string
           risk?: string
           status?: string
           summary?: string
@@ -103,6 +105,7 @@ export type Database = {
           number?: string
           official_url?: string
           people?: string
+          pruebas?: string
           risk?: string
           status?: string
           summary?: string
@@ -111,6 +114,63 @@ export type Database = {
         }
         Relationships: []
       }
+      legal_drafts: {
+        Row: {
+          case_id: string | null
+          content: string
+          court: string
+          created_at: string
+          document_type: string
+          facts: string
+          fuero: string
+          id: string
+          reasoning_level: string
+          sources: NonNullable<Json>
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id?: string | null
+          content?: string
+          court?: string
+          created_at?: string
+          document_type?: string
+          facts?: string
+          fuero?: string
+          id?: string
+          reasoning_level?: string
+          sources?: NonNullable<Json>
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          case_id?: string | null
+          content?: string
+          court?: string
+          created_at?: string
+          document_type?: string
+          facts?: string
+          fuero?: string
+          id?: string
+          reasoning_level?: string
+          sources?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_drafts_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "legal_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_library: {
         Row: {
           chamber: string
@@ -118,6 +178,8 @@ export type Database = {
           created_at: string
           created_by: string
           decision_date: string | null
+          embedding: number[] | null
+          hierarchy: string
           id: string
           kind: string
           official_url: string
@@ -126,6 +188,7 @@ export type Database = {
           reviewed_at: string
           subject: string
           title: string
+          vigencia: string
         }
         ComputedFields: never
         Insert: {
@@ -134,6 +197,8 @@ export type Database = {
           created_at?: string
           created_by: string
           decision_date?: string | null
+          embedding?: number[] | null
+          hierarchy?: string
           id?: string
           kind: string
           official_url: string
@@ -142,6 +207,7 @@ export type Database = {
           reviewed_at?: string
           subject?: string
           title: string
+          vigencia?: string
         }
         Update: {
           chamber?: string
@@ -149,6 +215,8 @@ export type Database = {
           created_at?: string
           created_by?: string
           decision_date?: string | null
+          embedding?: number[] | null
+          hierarchy?: string
           id?: string
           kind?: string
           official_url?: string
@@ -157,8 +225,66 @@ export type Database = {
           reviewed_at?: string
           subject?: string
           title?: string
+          vigencia?: string
         }
         Relationships: []
+      }
+      lexia_audit_logs: {
+        Row: {
+          case_id: string | null
+          created_at: string
+          duration_ms: number
+          id: string
+          mode: string
+          model: string
+          module: string
+          query_preview: string
+          rag_hits: number
+          reasoning_level: string
+          sources_count: number
+          subject: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id?: string | null
+          created_at?: string
+          duration_ms?: number
+          id?: string
+          mode?: string
+          model?: string
+          module: string
+          query_preview?: string
+          rag_hits?: number
+          reasoning_level?: string
+          sources_count?: number
+          subject?: string
+          user_id: string
+        }
+        Update: {
+          case_id?: string | null
+          created_at?: string
+          duration_ms?: number
+          id?: string
+          mode?: string
+          model?: string
+          module?: string
+          query_preview?: string
+          rag_hits?: number
+          reasoning_level?: string
+          sources_count?: number
+          subject?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lexia_audit_logs_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "legal_cases"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       lexia_messages: {
         Row: {
@@ -195,23 +321,83 @@ export type Database = {
       }
       lexia_threads: {
         Row: {
+          case_id: string | null
           created_at: string
           id: string
+          subject: string
           title: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          case_id?: string | null
           created_at?: string
           id?: string
+          subject?: string
           title?: string
           user_id: string
         }
         Update: {
+          case_id?: string | null
           created_at?: string
           id?: string
+          subject?: string
           title?: string
           user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lexia_threads_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "legal_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rag_documents: {
+        Row: {
+          content: string
+          created_at: string
+          embedding: number[] | null
+          file_name: string
+          hierarchy: string
+          id: string
+          official_url: string
+          reference: string
+          subject: string
+          title: string
+          user_id: string
+          vigencia: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string
+          created_at?: string
+          embedding?: number[] | null
+          file_name?: string
+          hierarchy?: string
+          id?: string
+          official_url?: string
+          reference?: string
+          subject?: string
+          title: string
+          user_id: string
+          vigencia?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          embedding?: number[] | null
+          file_name?: string
+          hierarchy?: string
+          id?: string
+          official_url?: string
+          reference?: string
+          subject?: string
+          title?: string
+          user_id?: string
+          vigencia?: string
         }
         Relationships: []
       }
