@@ -8,7 +8,9 @@ export const getLibrary=createServerFn({method:'GET'}).middleware([requireSupaba
 export const saveLibrary=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>librarySchema.parse(v)).handler(async({context,data})=>{
  const{data:admin,error:roleError}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(roleError||!admin)throw new Error('Solo administradores pueden publicar.');
  const {id,...item}=data;
- const values={...item,created_by:context.userId,reviewed_at:new Date().toISOString()};
+ const {embedLegalText}=await import('./lexia-embeddings.server');
+ const embedding=await embedLegalText(`${item.title}\n${item.subject}\n${item.hierarchy}\n${item.reference}\n${item.content}`);
+ const values={...item,embedding,created_by:context.userId,reviewed_at:new Date().toISOString()};
  const result=id?await context.supabase.from('legal_library').update(values).eq('id',id).select('id').single():await context.supabase.from('legal_library').insert(values).select('id').single();if(result.error||!result.data)throw new Error('No se pudo guardar la publicación.');return result.data;
 });
 export const deleteLibrary=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid()}).parse(v)).handler(async({context,data})=>{const{data:admin}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(!admin)throw new Error('Acceso restringido.');const{error}=await context.supabase.from('legal_library').delete().eq('id',data.id);if(error)throw new Error('No se pudo borrar.');return{ok:true};});

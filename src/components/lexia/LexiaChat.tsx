@@ -1,9 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UIMessage, ChatStatus } from "ai";
-import { ArrowUp, BookOpen, ExternalLink, Plus, ShieldCheck } from "lucide-react";
+import {
+  ArrowUp,
+  BookOpen,
+  Copy,
+  Cpu,
+  ExternalLink,
+  Folder,
+  Globe,
+  Paperclip,
+  Plus,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import {
   Conversation,
   ConversationContent,
@@ -29,9 +43,17 @@ import { createThread } from "@/lib/lexia-chat.functions";
 import { isOfficialUrl, streamEventSchema } from "@/lib/lexia-chat";
 import { SOURCES } from "@/lib/lexia-data";
 import { photoSurfaceStyle } from "@/lib/lexia-media";
+import { casesOptions } from "@/lib/lexia-cases.functions";
+import { readLegalFile } from "@/lib/lexia-file";
+import {
+  MATERIAS_PY,
+  REASONING_OPTIONS,
+  SUGGESTED_LEGAL_PROMPTS,
+  type AssistantAction,
+} from "@/lib/lexia-workspace";
 import { useLexiaAuth } from "./AuthProvider";
+import { useLexiaWorkspace } from "./WorkspaceContext";
 import emblem from "@/assets/lexia-emblem.jpg";
-import { Copy } from "lucide-react";
 
 export function LexiaChat({
   threadId,
@@ -44,26 +66,66 @@ export function LexiaChat({
   const [status, setStatus] = useState<ChatStatus>("ready");
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
+  const [activeAction, setActiveAction] = useState<AssistantAction>("normal");
+  const [attachedFile, setAttachedFile] = useState<{ name: string; content: string } | null>(null);
+  const [readingFile, setReadingFile] = useState(false);
   const { user, ready } = useLexiaAuth();
+  const {
+    assistantMode,
+    setAssistantMode,
+    subject,
+    setSubject,
+    activeCaseId,
+    setActiveCaseId,
+    reasoningLevel,
+  } = useLexiaWorkspace();
   const navigate = useNavigate();
   const create = useServerFn(createThread);
   const queryClient = useQueryClient();
   const textarea = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const abort = useRef<AbortController | null>(null);
-  const sendRef = useRef<((question: string) => Promise<void>) | null>(null);
+  const sendRef = useRef<((question: string, overrideAction?: AssistantAction) => Promise<void>) | null>(
+    null,
+  );
   const busy = status === "submitted" || status === "streaming";
+
+  const { data: cases } = useQuery({
+    ...casesOptions(),
+    enabled: ready && !!user,
+  });
+
+  const reasoningMeta =
+    REASONING_OPTIONS.find((r) => r.value === reasoningLevel) ?? REASONING_OPTIONS[1]!;
+
   useEffect(() => {
     textarea.current?.focus({ preventScroll: true });
     return () => abort.current?.abort();
   }, []);
-  const send = async (question: string) => {
-    if (!user || busy || !question.trim()) return;
+
+  const send = async (rawQuestion: string, overrideAction?: AssistantAction) => {
+    if (!user || busy || !rawQuestion.trim()) return;
     setError("");
+    const actionToUse = overrideAction ?? activeAction;
+    const question = attachedFile
+      ? `${rawQuestion.trim()}\n\n[Documento adjunto: ${attachedFile.name}]\n${attachedFile.content.slice(0, 12000)}`
+      : rawQuestion.trim();
+
     if (!threadId) {
       setStatus("submitted");
       try {
-        const thread = await create({ data: { title: question.slice(0, 150) } });
-        sessionStorage.setItem(`lexia-pending-${thread.id}`, question);
+        const thread = await create({
+          data: {
+            title: rawQuestion.trim().slice(0, 150),
+            caseId: activeCaseId || null,
+            subject,
+          },
+        });
+        sessionStorage.setItem(
+          `lexia-pending-${thread.id}`,
+          JSON.stringify({ question, action: actionToUse }),
+        );
+        setAttachedFile(null);
         await queryClient.invalidateQueries({ queryKey: ["lexia-threads"] });
         await navigate({ to: "/asistente/$threadId", params: { threadId: thread.id } });
       } catch {
@@ -79,6 +141,7 @@ export function LexiaChat({
       { id: assistantId, role: "assistant", parts: [] },
     ]);
     setInput("");
+    setAttachedFile(null);
     setStatus("submitted");
     textarea.current?.focus();
     const control = new AbortController();
@@ -128,7 +191,15 @@ export function LexiaChat({
           "Content-Type": "application/json",
           Authorization: `Bearer ${data.session.access_token}`,
         },
-        body: JSON.stringify({ threadId, question }),
+        body: JSON.stringify({
+          threadId,
+          question,
+          mode: assistantMode,
+          action: actionToUse,
+          subject,
+          caseId: activeCaseId || null,
+          reasoningLevel,
+        }),
         signal: control.signal,
       });
       if (!response.ok || !response.body)
@@ -162,19 +233,21 @@ export function LexiaChat({
         throw new Error("La respuesta quedó incompleta; no reintenté automáticamente.");
       setStatus("ready");
       await queryClient.invalidateQueries({ queryKey: ["lexia-thread", threadId] });
+      await queryClient.invalidateQueries({ queryKey: ["lexia-audit-logs"] });
     } catch (e) {
       if (control.signal.aborted) {
         setError("Consulta detenida. La respuesta parcial no se guardó.");
         setStatus("ready");
       } else {
         setError(e instanceof Error ? e.message : "No pude completar la consulta.");
-        setInput(question);
+        setInput(rawQuestion);
         setStatus("error");
         toolState = "output-error";
         update();
       }
     } finally {
       abort.current = null;
+      setActiveAction("normal");
       textarea.current?.focus({ preventScroll: true });
     }
   };
@@ -189,12 +262,22 @@ export function LexiaChat({
     queueMicrotask(() => {
       if (!active) return;
       sessionStorage.removeItem(`lexia-pending-${threadId}`);
+      try {
+        const parsed = JSON.parse(pending) as { question?: string; action?: AssistantAction };
+        if (parsed.question) {
+          void sendRef.current?.(parsed.question, parsed.action ?? "normal");
+          return;
+        }
+      } catch {
+        // fallback to legacy plain-string pending prompt
+      }
       void sendRef.current?.(pending);
     });
     return () => {
       active = false;
     };
   }, [threadId, user]);
+
   return (
     <section
       className="lexia-chat lexia-photo-panel"
@@ -202,76 +285,179 @@ export function LexiaChat({
       aria-label="Chat Lexia"
       data-client-ready={ready}
     >
-      <div className="flex items-center justify-between gap-3 border-b bg-card/70 px-4 py-3 backdrop-blur-sm sm:px-6">
-        <div className="flex items-center gap-3">
-          <img
-            src={emblem}
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-md ring-1 ring-silver/40"
-          />
-          <div>
-            <h2 className="font-display text-lg font-bold text-navy">
-              Lexia{" "}
-              <span className="font-sans text-xs font-normal text-muted-foreground">
-                · Asistente LEX IA
-              </span>
-            </h2>
-            <p className="flex items-center gap-1 text-xs text-success">
-              <ShieldCheck size={12} /> Investigación en fuentes oficiales
-            </p>
+      <div className="border-b bg-card/85 px-3 py-2.5 backdrop-blur-md sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <img
+              src={emblem}
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-md ring-1 ring-silver/40"
+            />
+            <div>
+              <h2 className="font-display text-lg font-bold leading-tight text-navy">
+                Lexia{" "}
+                <span className="font-sans text-xs font-normal text-muted-foreground">
+                  · Asistente LEX IA
+                </span>
+              </h2>
+              <p className="flex items-center gap-1 text-[11px] text-success">
+                <ShieldCheck size={12} /> RAG propio + Fuentes oficiales (BACN / CSJ / PJ)
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div
+              className="inline-flex rounded-full border border-border bg-muted p-0.5 text-[11px] font-semibold"
+              role="group"
+              aria-label="Modo de inteligencia"
+            >
+              <button
+                type="button"
+                onClick={() => setAssistantMode("general")}
+                className={`rounded-full px-2.5 py-1 transition-colors ${assistantMode === "general" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Inteligencia General
+              </button>
+              <button
+                type="button"
+                onClick={() => setAssistantMode("juridico_py")}
+                className={`rounded-full px-2.5 py-1 transition-colors ${assistantMode === "juridico_py" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Jurídico Paraguayo
+              </button>
+            </div>
+            <Link
+              to="/modelos"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground"
+              title="Cambiar nivel de razonamiento en Modelos"
+            >
+              <Cpu size={12} className="text-link" />
+              <span>{reasoningMeta.label}</span>
+            </Link>
+            {threadId && (
+              <Button asChild size="icon" variant="ghost" title="Nueva conversación">
+                <Link to="/asistente">
+                  <Plus />
+                  <span className="sr-only">Nueva conversación</span>
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
-        {threadId && (
-          <Button asChild size="icon" variant="ghost" title="Nueva conversación">
-            <Link to="/asistente">
-              <Plus />
-              <span className="sr-only">Nueva conversación</span>
-            </Link>
-          </Button>
-        )}
+
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-2.5">
+          <div className="flex min-w-[160px] flex-1 items-center gap-1.5 sm:max-w-[220px]">
+            <Scale size={13} className="shrink-0 text-link" />
+            <select
+              aria-label="Materia o fuero"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="!mt-0 !h-8 !rounded-lg !py-1 !text-xs"
+            >
+              {MATERIAS_PY.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex min-w-[170px] flex-1 items-center gap-1.5 sm:max-w-[240px]">
+            <Folder size={13} className="shrink-0 text-link" />
+            <select
+              aria-label="Expediente vinculado"
+              value={activeCaseId}
+              onChange={(e) => setActiveCaseId(e.target.value)}
+              className="!mt-0 !h-8 !rounded-lg !py-1 !text-xs"
+            >
+              <option value="">Sin expediente activo</option>
+              {(cases ?? []).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.number ? `${c.number} · ` : ""}
+                  {c.title}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="ml-auto flex flex-wrap items-center gap-1.5">
+            <Button
+              type="button"
+              size="sm"
+              variant={activeAction === "busqueda_oficial" ? "default" : "outline"}
+              className="h-8 rounded-lg px-2.5 text-xs"
+              onClick={() =>
+                setActiveAction((prev) =>
+                  prev === "busqueda_oficial" ? "normal" : "busqueda_oficial",
+                )
+              }
+            >
+              <Globe size={13} />
+              <span>Búsqueda Oficial</span>
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={activeAction === "investigacion_profunda" ? "default" : "outline"}
+              className="h-8 rounded-lg px-2.5 text-xs"
+              onClick={() =>
+                setActiveAction((prev) =>
+                  prev === "investigacion_profunda" ? "normal" : "investigacion_profunda",
+                )
+              }
+            >
+              <Sparkles size={13} />
+              <span>Investigación Profunda</span>
+            </Button>
+          </div>
+        </div>
       </div>
       <Conversation className="min-h-0 flex-1">
         <ConversationContent className="mx-auto w-full max-w-3xl gap-6 p-4 sm:p-6">
           {messages.length === 0 && (
-            <div className="flex min-h-56 flex-col items-center justify-center text-center sm:min-h-72">
-              <img
-                src={emblem}
-                alt="Emblema de Lexia"
-                width={68}
-                height={68}
-                className="mb-5 h-16 w-16 rounded-md ring-1 ring-silver/45"
-              />
-              <p className="text-xs font-bold uppercase tracking-widest text-kicker">
-                Derecho paraguayo · www.lexiapy.com
-              </p>
-              <h1 className="font-display mt-3 text-3xl font-semibold text-navy">
-                ¿Qué necesitás resolver?
-              </h1>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Consultas, normas y procedimientos, con fundamentos verificables y supervisión
-                humana.
-              </p>
-              <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
-                {[
-                  "¿Qué establece el Código del Trabajo sobre despido sin causa?",
-                  "¿Qué ley regula los contratos de alquiler en Paraguay?",
-                  "¿Cómo se regulan los honorarios judiciales?",
-                  "¿Cómo se solicita asistencia alimenticia?",
-                ].map((q) => (
-                  <Button
-                    key={q}
-                    variant="outline"
-                    className="h-auto min-h-12 whitespace-normal bg-card/80 text-left text-xs backdrop-blur-sm"
+            <div className="space-y-5">
+              <div
+                className="lexia-photo-banner p-5 text-left sm:p-6"
+                style={photoSurfaceStyle("palacio", "center 35%")}
+              >
+                <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-kicker">
+                  Palacio de Justicia de Asunción · www.lexiapy.com
+                </p>
+                <h1 className="font-display mt-2 text-2xl font-bold leading-tight text-navy sm:text-3xl">
+                  Análisis normativo verificable, sistema RAG propio y trazabilidad jurídica
+                </h1>
+                <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  Consultas fundamentadas en legislación paraguaya actualizada con verificación en
+                  portales oficiales (BACN, CSJ y Poder Judicial), memoria procesal de expedientes y
+                  supervisión profesional obligatoria.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  <span className="chip">BACN · Leyes Paraguayas</span>
+                  <span className="chip">CSJ · Jurisprudencia</span>
+                  <span className="chip">Poder Judicial</span>
+                  <span className="chip">Corpus RAG Híbrido</span>
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {SUGGESTED_LEGAL_PROMPTS.map((item) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    className="card lexia-photo-card flex flex-col justify-between p-4 text-left transition-colors hover:border-link"
+                    style={photoSurfaceStyle("despacho")}
                     onClick={() => {
-                      setInput(q);
+                      setInput(item.prompt);
                       textarea.current?.focus();
                     }}
                   >
-                    <BookOpen className="shrink-0" />
-                    {q}
-                  </Button>
+                    <div>
+                      <span className="chip text-[10px]">{item.tag}</span>
+                      <p className="mt-2 text-sm font-bold leading-snug text-navy">{item.title}</p>
+                    </div>
+                    <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-link">
+                      <BookOpen size={12} /> Cargar consulta
+                    </span>
+                  </button>
                 ))}
               </div>
             </div>
@@ -364,6 +550,22 @@ export function LexiaChat({
             </Button>
           </div>
         )}
+        {attachedFile && (
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-border bg-tint-blue px-3 py-1.5 text-xs">
+            <span className="truncate font-semibold">
+              Adjunto listo: {attachedFile.name} ({attachedFile.content.length.toLocaleString("es-PY")}{" "}
+              caracteres)
+            </span>
+            <button
+              type="button"
+              aria-label="Quitar archivo adjunto"
+              onClick={() => setAttachedFile(null)}
+              className="rounded p-0.5 hover:bg-card/60"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
         <PromptInput onSubmit={({ text }) => send(text)} className="lexia-composer">
           <PromptInputTextarea
             ref={textarea}
@@ -374,9 +576,52 @@ export function LexiaChat({
             disabled={busy}
           />
           <PromptInputFooter>
-            <span className="text-[10px] text-muted-foreground">
-              Paraguay · Fuentes verificables
-            </span>
+            <div className="flex items-center gap-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,.txt"
+                className="hidden"
+                aria-label="Adjuntar documento PDF o TXT"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  setReadingFile(true);
+                  setError("");
+                  try {
+                    const content = await readLegalFile(file);
+                    setAttachedFile({ name: file.name, content });
+                  } catch (err) {
+                    setError(
+                      err instanceof Error ? err.message : "No se pudo leer el documento adjunto.",
+                    );
+                  } finally {
+                    setReadingFile(false);
+                    e.target.value = "";
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                title="Adjuntar PDF o TXT para análisis"
+                aria-label="Adjuntar documento"
+                disabled={busy || readingFile}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Paperclip size={15} />
+              </Button>
+              <span className="text-[10px] text-muted-foreground">
+                {readingFile
+                  ? "Leyendo documento…"
+                  : activeAction === "investigacion_profunda"
+                    ? "Investigación Profunda activa"
+                    : activeAction === "busqueda_oficial"
+                      ? "Búsqueda Oficial activa"
+                      : "Paraguay · Fuentes verificables"}
+              </span>
+            </div>
             <PromptInputSubmit
               status={status}
               aria-label={busy ? "Detener consulta" : "Enviar consulta"}

@@ -9,7 +9,7 @@ export const listThreads = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
       .from("lexia_threads")
-      .select("id,title,created_at")
+      .select("id,title,created_at,case_id,subject")
       .eq("user_id", context.userId)
       .order("created_at", { ascending: false });
     if (error) throw new Error("No se pudo cargar el historial.");
@@ -17,11 +17,24 @@ export const listThreads = createServerFn({ method: "GET" })
   });
 export const createThread = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ title: z.string().min(1).max(150) }).parse(input))
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        title: z.string().min(1).max(150),
+        caseId: z.string().uuid().nullable().optional(),
+        subject: z.string().max(120).optional(),
+      })
+      .parse(input),
+  )
   .handler(async ({ data, context }) => {
     const { data: row, error } = await context.supabase
       .from("lexia_threads")
-      .insert({ user_id: context.userId, title: data.title })
+      .insert({
+        user_id: context.userId,
+        title: data.title,
+        case_id: data.caseId ?? null,
+        subject: data.subject ?? "Todas las materias",
+      })
       .select("id")
       .single();
     if (error || !row) throw new Error("No se pudo crear la conversación.");
@@ -33,7 +46,7 @@ export const getThread = createServerFn({ method: "GET" })
   .handler(async ({ data, context }) => {
     const { data: thread, error } = await context.supabase
       .from("lexia_threads")
-      .select("id,title")
+      .select("id,title,case_id,subject")
       .eq("id", data.id)
       .eq("user_id", context.userId)
       .single();

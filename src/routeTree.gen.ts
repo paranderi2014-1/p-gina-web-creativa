@@ -31,6 +31,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VigilanciaRouteImport } from './routes/vigilancia'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiLexiaRouteImport } from './routes/api/lexia'
+import { Route as ApiLexiaDraftRouteImport } from './routes/api/lexia-draft'
 import { Route as AsistenteIndexRouteImport } from './routes/asistente.index'
 import { Route as AuthenticatedAsistenteThreadIdRouteImport } from './routes/_authenticated/asistente.$threadId'
 
@@ -143,6 +144,11 @@ const ApiLexiaRoute = ApiLexiaRouteImport.update({
   path: '/api/lexia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLexiaDraftRoute = ApiLexiaDraftRouteImport.update({
+  id: '/api/lexia-draft',
+  path: '/api/lexia-draft',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AsistenteIndexRoute = AsistenteIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/vigilancia': typeof VigilanciaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/api/lexia': typeof ApiLexiaRoute
+  '/api/lexia-draft': typeof ApiLexiaDraftRoute
   '/asistente/': typeof AsistenteIndexRoute
   '/asistente/$threadId': typeof AuthenticatedAsistenteThreadIdRoute
 }
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/vigilancia': typeof VigilanciaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/api/lexia': typeof ApiLexiaRoute
+  '/api/lexia-draft': typeof ApiLexiaDraftRoute
   '/asistente': typeof AsistenteIndexRoute
   '/asistente/$threadId': typeof AuthenticatedAsistenteThreadIdRoute
 }
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/vigilancia': typeof VigilanciaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/api/lexia': typeof ApiLexiaRoute
+  '/api/lexia-draft': typeof ApiLexiaDraftRoute
   '/asistente/': typeof AsistenteIndexRoute
   '/_authenticated/asistente/$threadId': typeof AuthenticatedAsistenteThreadIdRoute
 }
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/vigilancia'
     | '/admin'
     | '/api/lexia'
+    | '/api/lexia-draft'
     | '/asistente/'
     | '/asistente/$threadId'
   fileRoutesByTo: FileRoutesByTo
@@ -279,6 +289,7 @@ export interface FileRouteTypes {
     | '/vigilancia'
     | '/admin'
     | '/api/lexia'
+    | '/api/lexia-draft'
     | '/asistente'
     | '/asistente/$threadId'
   id:
@@ -305,6 +316,7 @@ export interface FileRouteTypes {
     | '/vigilancia'
     | '/_authenticated/admin'
     | '/api/lexia'
+    | '/api/lexia-draft'
     | '/asistente/'
     | '/_authenticated/asistente/$threadId'
   fileRoutesById: FileRoutesById
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   VigilanciaRoute: typeof VigilanciaRoute
   ApiLexiaRoute: typeof ApiLexiaRoute
+  ApiLexiaDraftRoute: typeof ApiLexiaDraftRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -489,6 +502,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLexiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/lexia-draft': {
+      id: '/api/lexia-draft'
+      path: '/api/lexia-draft'
+      fullPath: '/api/lexia-draft'
+      preLoaderRoute: typeof ApiLexiaDraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/asistente/': {
       id: '/asistente/'
       path: '/'
@@ -553,6 +573,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   VigilanciaRoute: VigilanciaRoute,
   ApiLexiaRoute: ApiLexiaRoute,
+  ApiLexiaDraftRoute: ApiLexiaDraftRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
