@@ -6,6 +6,7 @@ import { lovable } from "@/integrations/lovable/index";
 import { useLexiaAuth } from "@/components/lexia/AuthProvider";
 import { pageHead } from "@/lib/seo";
 import emblem from "@/assets/lexia-emblem.jpg";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 import "@lovable.dev/cloud-auth-js/styles.css";
 export const Route = createFileRoute("/auth")({
   head: () =>
@@ -34,8 +35,17 @@ function Auth() {
     if (result.error) setMessage("No se pudo iniciar sesión. Intentá de nuevo.");
   };
   return (
-    <section className="mx-auto max-w-md py-10">
-      <img src={emblem} alt="LEX IA PY" width={56} height={56} className="emblem-silver mb-5 rounded-md" />
+    <section
+      className="card lexia-photo-panel mx-auto my-8 max-w-md p-6 sm:p-8"
+      style={photoSurfaceStyle("recepcion")}
+    >
+      <img
+        src={emblem}
+        alt="LEX IA PY"
+        width={56}
+        height={56}
+        className="mb-5 rounded-md ring-1 ring-silver/45"
+      />
       <p className="text-xs font-bold uppercase text-kicker">www.lexiapy.com</p>
       <h1 className="font-display mt-2 text-3xl font-bold text-navy">
         {mode === "signup"

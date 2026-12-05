@@ -3,7 +3,6 @@ import { csjOptions } from "@/lib/lexia-legal.functions";
 import { csjSearchSchema } from "@/lib/lexia-legal";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
-import { sectionPhoto } from "@/lib/lexia-photos";
 import { JurisprudenciaDemo } from "@/components/lexia/demos";
 
 export const Route = createFileRoute("/jurisprudencia")({
@@ -12,8 +11,7 @@ export const Route = createFileRoute("/jurisprudencia")({
       "Jurisprudencia CSJ con fuente trazable — LEX IA PY",
       "Busca fallos de la Corte Suprema de Justicia por sala, materia y magistrado, y consulta a Lexia con investigación oficial y fuentes citadas.",
     ),
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(csjOptions(csjSearchSchema.parse({}))),
+  loader: ({ context }) => context.queryClient.ensureQueryData(csjOptions(csjSearchSchema.parse({}))),
   component: Jurisprudencia,
 });
 
@@ -24,7 +22,7 @@ function Jurisprudencia() {
         kicker="Jurisprudencia"
         title="Busca fallos con fuente trazable"
         sub="Consulta directa a la jurisprudencia oficial de la CSJ. Cada resultado conserva su ficha y documento original."
-        photo={sectionPhoto("jurisprudencia")}
+        photo="justicia"
       />
       <div className="mt-6">
         <JurisprudenciaDemo />

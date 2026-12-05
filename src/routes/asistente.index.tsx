@@ -4,6 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { LexiaChat } from "@/components/lexia/LexiaChat";
 import { useLexiaAuth } from "@/components/lexia/AuthProvider";
 import { threadsOptions } from "@/lib/lexia-chat.functions";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 export const Route = createFileRoute("/asistente/")({
   head: () =>
     pageHead(
@@ -27,7 +28,8 @@ function Asistente() {
                 key={t.id}
                 to="/asistente/$threadId"
                 params={{ threadId: t.id }}
-                className="rounded-md border bg-card p-3 text-sm hover:border-chrome-dark"
+                className="card lexia-photo-card p-3 text-sm transition-shadow hover:border-gold hover:shadow-md"
+                style={photoSurfaceStyle("biblioteca")}
               >
                 {t.title}
               </Link>

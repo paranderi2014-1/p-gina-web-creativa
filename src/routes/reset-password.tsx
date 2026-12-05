@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 export const Route = createFileRoute("/reset-password")({
   head: () =>
     pageHead(
@@ -21,7 +22,10 @@ function Reset() {
     setRecovery(window.location.hash.includes("type=recovery"));
   }, []);
   return (
-    <section className="mx-auto max-w-md py-12">
+    <section
+      className="card lexia-photo-panel mx-auto my-10 max-w-md p-6 sm:p-8"
+      style={photoSurfaceStyle("recepcion")}
+    >
       <h1 className="font-display text-3xl font-bold text-navy">Nueva contraseña LEX IA</h1>
       {recovery ? (
         <form

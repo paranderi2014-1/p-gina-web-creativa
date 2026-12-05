@@ -1,14 +1,13 @@
-import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { LexModule } from "@/lib/lexia-data";
-import { modulePhoto } from "@/lib/lexia-photos";
+import { getModulePhotoKey, photoSurfaceStyle } from "@/lib/lexia-media";
 import { MODULE_ICONS } from "./shared";
 
 export function ModuleGrid({ modules }: { modules: LexModule[] }) {
   if (modules.length === 0) {
     return (
-      <p className="small mt-6 rounded-xl bg-tint-silver p-4">
+      <p className="small mt-6 rounded-xl bg-tint-warm p-4">
         Ningún módulo coincide con esa búsqueda.
       </p>
     );
@@ -20,23 +19,26 @@ export function ModuleGrid({ modules }: { modules: LexModule[] }) {
         return (
           <article
             key={m.id}
-            className="photo-card flex min-h-[210px] flex-col p-4"
-            style={{ "--photo": `url(${modulePhoto(m.id)})` } as CSSProperties}
+            className="card lexia-photo-card flex flex-col p-4 transition-shadow hover:shadow-lg"
+            style={photoSurfaceStyle(getModulePhotoKey(m.id))}
           >
             <div className="flex justify-between">
-              <span className="grid h-11 w-11 place-items-center rounded-xl border border-chrome/40 bg-navy-deep/60 text-chrome-soft backdrop-blur">
+              <span
+                className="grid h-11 w-11 place-items-center rounded-xl text-navy-foreground ring-1 ring-silver/35"
+                style={{ background: `var(--module-${m.id})` }}
+              >
                 <Icon size={20} />
               </span>
-              <span className="text-[12px] font-extrabold text-chrome-soft">
+              <span className="text-[12px] font-extrabold text-muted-foreground">
                 MÓDULO {String(m.id).padStart(2, "0")}/12
               </span>
             </div>
-            <h3 className="mt-3 font-bold leading-tight text-white">{m.code}</h3>
-            <p className="small mt-1 flex-1 text-chrome-soft">{m.short}</p>
+            <h3 className="mt-3 font-bold leading-tight">{m.code}</h3>
+            <p className="small mt-1 flex-1 text-muted-foreground">{m.short}</p>
             <Link
               to="/modulos"
               search={{ m: m.id }}
-              className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-chrome hover:underline"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-link"
             >
               Probar en vivo <ArrowRight size={15} />
             </Link>

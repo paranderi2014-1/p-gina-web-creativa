@@ -1,10 +1,9 @@
-import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { TIPOS_CONTRATO } from "@/lib/lexia-data";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
-import { modulePhoto, sectionPhoto } from "@/lib/lexia-photos";
 import { ContratosDemo } from "@/components/lexia/demos";
+import { getModulePhotoKey, photoSurfaceStyle } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/contratos")({
   head: () =>
@@ -22,18 +21,18 @@ function Contratos() {
         kicker="Contratos"
         title="Del wizard al documento, sin fricción"
         sub="Wizard laboral de 7 pasos y wizard de servicios de 5 pasos, resumidos aquí en 3 pasos de demostración. Sistema de 92 cláusulas."
-        photo={sectionPhoto("contratos")}
+        photo="despacho"
       />
       <div className="mt-6">
         <ContratosDemo />
       </div>
       <h2 className="mt-8 font-bold">10 tipos de contrato</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        {TIPOS_CONTRATO.map((t, i) => (
+        {TIPOS_CONTRATO.map((t, idx) => (
           <div
             key={t}
-            className="card card-photo small p-3 font-semibold"
-            style={{ "--photo": `url(${modulePhoto(i + 4)})` } as CSSProperties}
+            className="card lexia-photo-card small p-3 font-semibold"
+            style={photoSurfaceStyle(getModulePhotoKey(idx + 1))}
           >
             {t}
           </div>

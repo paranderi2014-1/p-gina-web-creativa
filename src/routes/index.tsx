@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Scale, Search } from "lucide-react";
 import { JORNAL_MINIMO, formatGs } from "@/lib/lexia-calc";
@@ -7,8 +7,9 @@ import { pageHead } from "@/lib/seo";
 import { LexiaChat } from "@/components/lexia/LexiaChat";
 import { HonorariosDemo } from "@/components/lexia/demos/HonorariosDemo";
 import { EXTRA_SERVICES } from "@/lib/lexia-services";
+import { Button } from "@/components/ui/button";
 import { ModuleGrid } from "@/components/lexia/ModuleGrid";
-import { sectionPhoto } from "@/lib/lexia-photos";
+import { getServicePhotoKey, photoSurfaceStyle, type PhotoKey } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -35,44 +36,13 @@ function Inicio() {
 
   return (
     <>
-      <section className="pt-5" aria-label="Presentación LEX IA PY">
-        <div
-          className="photo-hero"
-          style={{ "--photo": `url(${sectionPhoto("inicio")})` } as CSSProperties}
-        >
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[.22em] text-chrome">
-              LEX IA PY · Paraguay
-            </p>
-            <h1 className="font-display mt-3 text-[clamp(30px,5vw,52px)] font-bold leading-[1.05] text-white">
-              Tecnología justa para el <span className="chrome-text">derecho paraguayo</span>
-            </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-chrome-soft">
-              12 módulos legales en funcionamiento, con fuentes oficiales verificables y supervisión
-              humana primero.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {["Supervisión humana primero", "Fuentes verificables", "Ley N° 7593/2025"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-chrome/40 bg-navy-deep/50 px-3 py-1 text-xs font-semibold text-chrome-soft"
-                  >
-                    ✓ {item}
-                  </span>
-                ),
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
       <div className="pt-5">
         <LexiaChat />
       </div>
       <section className="mt-8" aria-label="Honorarios LEX IA en vivo">
         <HonorariosDemo />
       </section>
-      <section className="mt-8">
+      <section className="lexia-photo-banner mt-8 p-5 sm:p-6" style={photoSurfaceStyle("palacio")}>
         <p className="text-xs font-bold uppercase text-kicker">Acceso rápido · LEX IA PY</p>
         <h2 className="font-display mt-2 text-2xl font-bold text-navy">
           Tu espacio jurídico, en un solo lugar.
@@ -85,43 +55,46 @@ function Inicio() {
           {[
             {
               to: "/asistente",
-              slug: "asistente",
               label: "Consultar a Lexia",
               description: "Investigación jurídica y fuentes oficiales",
+              photo: "biblioteca" as PhotoKey,
             },
             {
               to: "/documentos",
-              slug: "documentos",
               label: "Documentos LEX IA",
               description: "Contratos, notas y escritos guiados",
+              photo: "despacho" as PhotoKey,
             },
             {
               to: "/jurisprudencia",
-              slug: "jurisprudencia",
               label: "Legislación LEX IA",
               description: "Normas y jurisprudencia paraguayas",
+              photo: "justicia" as PhotoKey,
             },
             {
               to: "/calculadoras",
-              slug: "calculadoras",
               label: "Calculadoras LEX IA",
               description: "Honorarios, liquidación e intereses",
+              photo: "recepcion" as PhotoKey,
             },
           ].map((item) => (
-            <Link
+            <Button
               key={item.to}
-              to={item.to}
-              className="photo-card flex min-h-[124px] items-start gap-3 p-4"
-              style={{ "--photo": `url(${sectionPhoto(item.slug)})` } as CSSProperties}
+              asChild
+              variant="outline"
+              className="lexia-photo-card h-auto justify-start whitespace-normal rounded-xl p-4"
+              style={photoSurfaceStyle(item.photo)}
             >
-              <span className="min-w-0">
-                <b className="block text-white">{item.label}</b>
-                <span className="mt-1 block text-xs font-normal text-chrome-soft">
-                  {item.description}
+              <Link to={item.to}>
+                <span>
+                  <b className="block">{item.label}</b>
+                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                    {item.description}
+                  </span>
                 </span>
-              </span>
-              <ArrowRight className="ml-auto shrink-0 text-chrome" size={18} />
-            </Link>
+                <ArrowRight className="ml-auto shrink-0" />
+              </Link>
+            </Button>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -148,23 +121,22 @@ function Inicio() {
       </section>
 
       <section className="mt-10">
-        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
-          Los 12 Módulos
-        </p>
-        <h2 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
-          Todo el estudio, en una sola plataforma
-        </h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          Elige un Módulo para ver sus funciones, su fundamento legal y su demo en vivo.
-        </p>
+        <div className="lexia-photo-banner p-5 sm:p-6" style={photoSurfaceStyle("recepcion")}>
+          <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
+            Los 12 Módulos
+          </p>
+          <h2 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
+            Todo el estudio, en una sola plataforma
+          </h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Elige un Módulo para ver sus funciones, su fundamento legal y su demo en vivo.
+          </p>
+        </div>
         <ModuleGrid modules={filtrados} />
       </section>
 
       <section className="mt-10 grid gap-4 lg:grid-cols-2">
-        <div
-          className="card card-photo p-5"
-          style={{ "--photo": `url(${sectionPhoto("gestion")})` } as CSSProperties}
-        >
+        <div className="card lexia-photo-card p-5" style={photoSurfaceStyle("justicia")}>
           <h2 className="text-xl font-bold">Protocolo LEX IA</h2>
           <ul className="small mt-3 space-y-2">
             {PROTOCOLO.map((p) => (
@@ -175,10 +147,7 @@ function Inicio() {
             ))}
           </ul>
         </div>
-        <div
-          className="card card-photo p-5"
-          style={{ "--photo": `url(${sectionPhoto("jurisprudencia")})` } as CSSProperties}
-        >
+        <div className="card lexia-photo-card p-5" style={photoSurfaceStyle("biblioteca")}>
           <h2 className="text-xl font-bold">Legislación citada en toda la web</h2>
           <p className="small mt-3 leading-relaxed text-muted-foreground">{LEGISLACION_CITADA}</p>
           <Link to="/fuentes" className="btn btn-line mt-4">
@@ -195,8 +164,8 @@ function Inicio() {
             <Link
               key={service.slug}
               to={`/${service.slug}`}
-              className="card card-photo p-4"
-              style={{ "--photo": `url(${sectionPhoto(service.slug)})` } as CSSProperties}
+              className="card lexia-photo-card block p-4 transition-shadow hover:shadow-lg"
+              style={photoSurfaceStyle(getServicePhotoKey(service.slug))}
             >
               <h3 className="font-bold">{service.title}</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -205,7 +174,7 @@ function Inicio() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 border-l-2 border-chrome-dark pl-4 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-5 border-l-2 border-gold pl-4 text-xs leading-relaxed text-muted-foreground">
           Las demostraciones anteriores se conservan. La base de 8 fallos es ilustrativa, no una
           base real de +3.000 fallos. El monitoreo CSJ de 3 consultas diarias sigue siendo
           demostrativo; no hay conexión automática ni credenciales CSJ almacenadas. Voz, firma,

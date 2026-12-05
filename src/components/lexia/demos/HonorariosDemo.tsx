@@ -9,6 +9,7 @@ import {
   type Modalidad,
 } from "@/lib/lexia-calc";
 import { CopyButton, DemoCard, SourceLink } from "../shared";
+import { photoSurfaceStyle } from "@/lib/lexia-media";
 
 export function HonorariosDemo() {
   const [monto, setMonto] = useState(85_000_000);
@@ -39,7 +40,8 @@ export function HonorariosDemo() {
   return (
     <DemoCard
       title="Honorarios LEX IA — calculadora en vivo"
-      icon={<Calculator size={20} className="text-chrome-dark" />}
+      icon={<Calculator size={20} className="text-gold" />}
+      photo="despacho"
       aside={
         <span className="chip">
           Jornal vigente: {formatGs(JORNAL_MINIMO)} • Res. MTESS N° 670/2026
@@ -75,22 +77,25 @@ export function HonorariosDemo() {
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl bg-muted p-4">
+        <div className="rounded-xl border bg-muted/85 p-4 backdrop-blur-sm">
           <p className="small text-muted-foreground">Mínimo estimado</p>
           <p className="kpi mt-1 text-navy">{formatGs(r.min)}</p>
         </div>
-        <div className="rounded-xl bg-navy p-4 text-navy-foreground">
+        <div
+          className="lexia-photo-navy rounded-xl p-4"
+          style={photoSurfaceStyle("palacio")}
+        >
           <p className="small opacity-80">Máximo estimado</p>
           <p className="kpi mt-1">{formatGs(r.max)}</p>
         </div>
-        <div className="rounded-xl border border-chrome-soft p-4">
+        <div className="rounded-xl border border-gold-soft bg-card/85 p-4 backdrop-blur-sm">
           <p className="small text-muted-foreground">Fundamento</p>
           <p className="mt-1 font-bold">{r.fundamento}</p>
           <p className="small mt-1">Ley N° 1376/88, mod. Ley N° 4590/12.</p>
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl border border-chrome-soft bg-tint-steel p-4">
+      <div className="mt-4 rounded-xl border border-gold-soft bg-tint-cream/90 p-4 backdrop-blur-sm">
         <p className="font-bold">Desglose</p>
         <p className="small mt-1">
           Base {formatGs(monto)} • Instancia {instancia} • Modalidad {modalidad} • Rango calculado

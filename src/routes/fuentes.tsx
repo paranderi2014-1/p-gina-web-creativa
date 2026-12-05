@@ -1,9 +1,8 @@
-import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SOURCES } from "@/lib/lexia-data";
 import { pageHead } from "@/lib/seo";
 import { SectionTitle } from "@/components/lexia/shared";
-import { sectionPhoto } from "@/lib/lexia-photos";
+import { getModulePhotoKey, photoSurfaceStyle } from "@/lib/lexia-media";
 
 export const Route = createFileRoute("/fuentes")({
   head: () =>
@@ -21,7 +20,7 @@ function Fuentes() {
         kicker="Fuentes Oficiales en Vivo"
         title="Verifica siempre en la fuente oficial"
         sub="Cada tarjeta abre en una pestaña nueva. LEX IA PY cita y resume; la fuente oficial manda."
-        photo={sectionPhoto("fuentes")}
+        photo="justicia"
       />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SOURCES.map((s, i) => (
@@ -30,22 +29,16 @@ function Fuentes() {
             href={s.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="photo-card block p-4"
-            style={
-              {
-                "--photo": `url(${sectionPhoto(
-                  ["jurisprudencia", "fuentes", "documentos", "inicio"][i % 4],
-                )})`,
-              } as CSSProperties
-            }
+            className="card lexia-photo-card block p-4 transition-shadow hover:shadow-lg"
+            style={photoSurfaceStyle(getModulePhotoKey(i + 1))}
           >
             <span className="chip">{String(i + 1).padStart(2, "0")} • Oficial</span>
-            <h2 className="mt-3 font-bold leading-tight text-white">{s.name}</h2>
-            <p className="small mt-2 leading-relaxed text-chrome-soft">{s.desc}</p>
-            <p className="small mt-3 text-chrome-soft">
-              <b className="text-white">Lo usa:</b> {s.uses}
+            <h2 className="mt-3 font-bold leading-tight">{s.name}</h2>
+            <p className="small mt-2 leading-relaxed text-muted-foreground">{s.desc}</p>
+            <p className="small mt-3">
+              <b>Lo usa:</b> {s.uses}
             </p>
-            <p className="small mt-3 font-bold text-chrome underline">Abrir fuente ↗</p>
+            <p className="small mt-3 font-bold text-link underline">Abrir fuente ↗</p>
           </a>
         ))}
       </div>

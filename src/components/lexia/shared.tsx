@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Briefcase,
   Calculator,
@@ -18,7 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getSource, type ModuleIconKey } from "@/lib/lexia-data";
-import { PHOTOS } from "@/lib/lexia-photos";
+import { photoSurfaceStyle, type PhotoKey } from "@/lib/lexia-media";
 
 export const MODULE_ICONS: Record<ModuleIconKey, LucideIcon> = {
   calculator: Calculator,
@@ -39,23 +39,23 @@ export function SectionTitle({
   kicker,
   title,
   sub,
-  photo = PHOTOS.recepcion,
+  photo = "palacio",
 }: {
   kicker: string;
   title: string;
   sub?: string;
-  photo?: string;
+  photo?: PhotoKey;
 }) {
   return (
-    <div className="photo-hero" style={{ "--photo": `url(${photo})` } as CSSProperties}>
+    <div className="lexia-photo-banner p-5 sm:p-7" style={photoSurfaceStyle(photo)}>
       <div className="max-w-3xl">
-        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-chrome">
+        <p className="text-[12px] font-extrabold uppercase tracking-[.18em] text-kicker">
           {kicker}
         </p>
-        <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-white">
+        <h1 className="font-display mt-2 text-[clamp(28px,5vw,44px)] font-bold leading-[1.05] text-navy">
           {title}
         </h1>
-        {sub && <p className="mt-3 leading-relaxed text-chrome-soft">{sub}</p>}
+        {sub && <p className="mt-3 leading-relaxed text-muted-foreground">{sub}</p>}
       </div>
     </div>
   );
@@ -85,18 +85,17 @@ export function DemoCard({
   title,
   icon,
   aside,
+  photo = "despacho",
   children,
 }: {
   title: string;
   icon?: ReactNode;
   aside?: ReactNode;
+  photo?: PhotoKey;
   children: ReactNode;
 }) {
   return (
-    <div
-      className="card card-photo p-4 sm:p-6"
-      style={{ "--photo": `url(${PHOTOS.salaReunion})` } as CSSProperties}
-    >
+    <div className="card lexia-photo-panel p-4 sm:p-6" style={photoSurfaceStyle(photo)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {icon}
@@ -114,12 +113,12 @@ export function ProgressBar({
   tone = "success",
 }: {
   value: number;
-  tone?: "success" | "chrome";
+  tone?: "success" | "gold";
 }) {
   return (
     <div className="mt-2 h-2 overflow-hidden rounded-full bg-track">
       <div
-        className={`h-full transition-all ${tone === "chrome" ? "bg-navy-soft" : "bg-success"}`}
+        className={`h-full transition-all ${tone === "gold" ? "bg-gold" : "bg-success"}`}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
       />
     </div>
