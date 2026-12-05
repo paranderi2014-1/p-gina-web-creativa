@@ -29,7 +29,7 @@ export function ComplianceDemo() {
   return (
     <DemoCard
       title="Compliance MTESS — multa y checklist"
-      icon={<ShieldCheck size={20} className="text-gold" />}
+      icon={<ShieldCheck size={20} className="text-chrome-dark" />}
     >
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <label className="field">
@@ -59,7 +59,7 @@ export function ComplianceDemo() {
         </label>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl bg-tint-warm p-4">
+        <div className="rounded-xl bg-tint-silver p-4">
           <p className="small">Multa estimada — {infraccion}</p>
           <p className="text-2xl font-extrabold">
             {multa.jornales} jornales • {formatGs(multa.monto)}

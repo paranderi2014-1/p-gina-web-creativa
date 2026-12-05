@@ -113,12 +113,12 @@ export function ProgressBar({
   tone = "success",
 }: {
   value: number;
-  tone?: "success" | "gold";
+  tone?: "success" | "gold" | "chrome";
 }) {
   return (
     <div className="mt-2 h-2 overflow-hidden rounded-full bg-track">
       <div
-        className={`h-full transition-all ${tone === "gold" ? "bg-gold" : "bg-success"}`}
+        className={`h-full transition-all ${tone === "success" ? "bg-success" : "bg-gold"}`}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
       />
     </div>

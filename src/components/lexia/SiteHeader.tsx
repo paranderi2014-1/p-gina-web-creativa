@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -63,6 +63,31 @@ export function SiteHeader() {
     { value: "dark", label: "Oscuro", icon: Moon },
     { value: "system", label: "Auto", icon: Monitor },
   ];
+
+  // Keep the viewport still while the off-canvas menu is open: no page scroll
+  // behind the overlay and no width jump when it closes.
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [open]);
+
+  // The sidebar is permanent from 1024px up, so drop the mobile open state there.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   return (
     <>
       <header className="lexia-topbar">
@@ -82,7 +107,7 @@ export function SiteHeader() {
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8 rounded-md ring-1 ring-silver/40 lg:hidden"
+            className="emblem-silver h-8 w-8 rounded-md ring-1 ring-silver/40 lg:hidden"
           />
           <span className="font-display whitespace-nowrap text-base font-bold text-navy">
             LEX IA PY
@@ -150,10 +175,10 @@ export function SiteHeader() {
             alt="LEX IA PY"
             width={44}
             height={44}
-            className="h-11 w-11 rounded-md ring-1 ring-silver/40"
+            className="emblem-silver h-11 w-11 rounded-md ring-1 ring-silver/40"
           />
           <span>
-            <b className="font-display block text-xl">LEX IA PY</b>
+            <b className="chrome-text font-display block text-xl">LEX IA PY</b>
             <span className="text-[10px] text-gold-soft">www.lexiapy.com · Paraguay</span>
           </span>
         </Link>

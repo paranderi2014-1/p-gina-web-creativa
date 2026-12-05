@@ -14,7 +14,7 @@ export function RevisionDemo() {
   return (
     <DemoCard
       title="Revisión masiva — E-Discovery"
-      icon={<FolderSearch size={20} className="text-gold" />}
+      icon={<FolderSearch size={20} className="text-chrome-dark" />}
     >
       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
         <input
@@ -55,7 +55,7 @@ export function RevisionDemo() {
           </div>
         ))}
         {lista.length === 0 && (
-          <p className="small rounded-xl bg-tint-warm p-3">Sin documentos con ese criterio.</p>
+          <p className="small rounded-xl bg-tint-silver p-3">Sin documentos con ese criterio.</p>
         )}
       </div>
       <div className="mt-3">

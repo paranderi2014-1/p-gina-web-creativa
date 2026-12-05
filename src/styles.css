@@ -68,6 +68,10 @@
   --color-silver: var(--silver);
   --color-silver-light: var(--silver-light);
   --color-silver-dark: var(--silver-dark);
+  --color-chrome: var(--chrome);
+  --color-chrome-soft: var(--chrome-soft);
+  --color-chrome-dark: var(--chrome-dark);
+  --color-chrome-foreground: var(--chrome-foreground);
   --color-kicker: var(--kicker);
   --color-success: var(--success);
   --color-tint-blue: var(--tint-blue);
@@ -92,6 +96,20 @@
   --silver-dark: #8a9099;
   --chrome-gradient: linear-gradient(135deg, #f7f8fa 0%, #c0c0c0 52%, #9aa1ab 100%);
   --navy-gradient: linear-gradient(145deg, #081221 0%, #0c1b31 55%, #122644 100%);
+  /* Chrome scale — brand aliases over the silver ramp used by the chrome utilities. */
+  --chrome: #c0c0c0;
+  --chrome-soft: #e5e7eb;
+  --chrome-dark: #8a9099;
+  --chrome-foreground: #081221;
+  --chrome-sheen: linear-gradient(
+    145deg,
+    #f4f6f8 0%,
+    #d8dbe0 20%,
+    #c0c0c0 42%,
+    #eef0f3 62%,
+    #a9afb8 100%
+  );
+  --chrome-metal-text: linear-gradient(180deg, #ffffff 0%, #e5e7eb 42%, #c0c0c0 62%, #8a9099 100%);
 
   --navy: #081221;
   --navy-foreground: #ffffff;
@@ -194,6 +212,8 @@
   --border: rgba(192, 192, 192, 0.24);
   --input: rgba(192, 192, 192, 0.28);
   --ring: #c0c0c0;
+  /* Chrome stays silver at night; only the dim shade lifts for contrast. */
+  --chrome-dark: #b6bcc5;
 }
 
 @layer base {
@@ -202,14 +222,26 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Stable viewport: reserve the scrollbar gutter and never allow sideways shift. */
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    overflow-x: clip;
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
+  }
+  /* No double-tap zoom when opening or closing the menu. */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
   }
   .font-display {
     font-family: var(--font-display);
@@ -313,6 +345,34 @@
     color: #081221;
     border: 1px solid rgba(192, 192, 192, 0.75);
   }
+  /* Chrome silver button with a travelling metallic sheen. */
+  .btn-chrome {
+    position: relative;
+    overflow: hidden;
+    background: var(--chrome-sheen);
+    color: var(--chrome-foreground);
+    border: 1px solid #a9afb8;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.75) inset,
+      0 6px 18px color-mix(in oklab, var(--navy) 14%, transparent);
+  }
+  .btn-chrome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.85) 48%,
+      transparent 64%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-chrome:hover::after {
+    transform: translateX(130%);
+  }
   .btn-navy {
     background: var(--navy-gradient);
     color: var(--navy-foreground);
@@ -331,6 +391,17 @@
   .btn-sm {
     padding: 8px 14px;
     font-size: 14px;
+  }
+  /* Metallic lettering for brand marks on dark surfaces. */
+  .chrome-text {
+    background: var(--chrome-metal-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Brand mark rendered in chrome silver instead of the original warm tone. */
+  .emblem-silver {
+    filter: grayscale(1) contrast(1.05) brightness(1.04);
   }
   .kpi {
     font-size: clamp(24px, 5vw, 38px);
