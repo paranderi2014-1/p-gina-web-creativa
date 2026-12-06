@@ -6,6 +6,8 @@ import type { UIMessage, ChatStatus } from "ai";
 import {
   ArrowUp,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Cpu,
   ExternalLink,
@@ -15,6 +17,7 @@ import {
   Plus,
   Scale,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   X,
 } from "lucide-react";
@@ -67,6 +70,7 @@ export function LexiaChat({
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [activeAction, setActiveAction] = useState<AssistantAction>("normal");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [attachedFile, setAttachedFile] = useState<{ name: string; content: string } | null>(null);
   const [readingFile, setReadingFile] = useState(false);
   const { user, ready } = useLexiaAuth();
@@ -97,6 +101,10 @@ export function LexiaChat({
 
   const reasoningMeta =
     REASONING_OPTIONS.find((r) => r.value === reasoningLevel) ?? REASONING_OPTIONS[1]!;
+  const activeFilterCount =
+    (subject !== "Todas las materias" ? 1 : 0) +
+    (activeCaseId ? 1 : 0) +
+    (activeAction !== "normal" ? 1 : 0);
 
   useEffect(() => {
     textarea.current?.focus({ preventScroll: true });
@@ -285,31 +293,32 @@ export function LexiaChat({
       aria-label="Chat Lexia"
       data-client-ready={ready}
     >
-      <div className="border-b bg-card/85 px-3 py-2.5 backdrop-blur-md sm:px-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
+      <div className="shrink-0 border-b bg-card/90 px-3 py-2 backdrop-blur-md sm:px-5 sm:py-2.5">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex sm:flex-wrap sm:justify-between">
+          <div className="flex min-w-0 items-center gap-2">
             <img
               src={emblem}
               alt=""
               width={36}
               height={36}
-              className="h-9 w-9 rounded-md ring-1 ring-silver/40"
+              className="h-8 w-8 shrink-0 rounded-md ring-1 ring-silver/40 sm:h-9 sm:w-9"
             />
-            <div>
-              <h2 className="font-display text-lg font-bold leading-tight text-navy">
+            <div className="min-w-0">
+              <h2 className="font-display truncate text-base font-bold leading-tight text-navy sm:text-lg">
                 Lexia{" "}
-                <span className="font-sans text-xs font-normal text-muted-foreground">
+                <span className="hidden font-sans text-xs font-normal text-muted-foreground sm:inline">
                   · Asistente LEX IA
                 </span>
               </h2>
-              <p className="flex items-center gap-1 text-[11px] text-success">
-                <ShieldCheck size={12} /> RAG propio + Fuentes oficiales (BACN / CSJ / PJ)
+              <p className="flex items-center gap-1 truncate text-[11px] text-success">
+                <ShieldCheck size={12} className="shrink-0" />
+                <span className="truncate">RAG + BACN / CSJ / PJ</span>
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <div
-              className="inline-flex rounded-full border border-border bg-muted p-0.5 text-[11px] font-semibold"
+              className="hidden rounded-full border border-border bg-muted p-0.5 text-[11px] font-semibold sm:inline-flex"
               role="group"
               aria-label="Modo de inteligencia"
             >
@@ -330,12 +339,23 @@ export function LexiaChat({
             </div>
             <Link
               to="/modelos"
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-[11px] font-semibold text-muted-foreground hover:text-foreground"
               title="Cambiar nivel de razonamiento en Modelos"
             >
               <Cpu size={12} className="text-link" />
               <span>{reasoningMeta.label}</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((v) => !v)}
+              aria-expanded={mobileFiltersOpen}
+              aria-label="Mostrar u ocultar filtros de consulta"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-[11px] font-semibold text-foreground sm:hidden"
+            >
+              <SlidersHorizontal size={12} className="text-link" />
+              <span>Filtros{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+              {mobileFiltersOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+            </button>
             {threadId && (
               <Button asChild size="icon" variant="ghost" title="Nueva conversación">
                 <Link to="/asistente">
@@ -347,14 +367,36 @@ export function LexiaChat({
           </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-2 items-center gap-1.5 border-t border-border/60 pt-2 sm:flex sm:flex-wrap sm:gap-2">
+        <div
+          className={`${mobileFiltersOpen ? "grid" : "hidden"} mt-2 grid-cols-1 items-center gap-2 border-t border-border/60 pt-2 sm:flex sm:flex-wrap sm:gap-2`}
+        >
+          <div
+            className="grid grid-cols-2 rounded-full border border-border bg-muted p-0.5 text-[11px] font-semibold sm:hidden"
+            role="group"
+            aria-label="Modo de inteligencia móvil"
+          >
+            <button
+              type="button"
+              onClick={() => setAssistantMode("general")}
+              className={`rounded-full px-2.5 py-1.5 transition-colors ${assistantMode === "general" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+            >
+              Inteligencia General
+            </button>
+            <button
+              type="button"
+              onClick={() => setAssistantMode("juridico_py")}
+              className={`rounded-full px-2.5 py-1.5 transition-colors ${assistantMode === "juridico_py" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+            >
+              Jurídico Paraguayo
+            </button>
+          </div>
           <div className="flex min-w-0 items-center gap-1.5 sm:w-[210px]">
             <Scale size={13} className="shrink-0 text-link" />
             <select
               aria-label="Materia o fuero"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="!mt-0 !h-8 !rounded-lg !py-1 !text-xs"
+              className="!mt-0 !h-9 !rounded-lg !py-1 !text-xs sm:!h-8"
             >
               {MATERIAS_PY.map((m) => (
                 <option key={m} value={m}>
@@ -369,7 +411,7 @@ export function LexiaChat({
               aria-label="Expediente vinculado"
               value={activeCaseId}
               onChange={(e) => setActiveCaseId(e.target.value)}
-              className="!mt-0 !h-8 !rounded-lg !py-1 !text-xs"
+              className="!mt-0 !h-9 !rounded-lg !py-1 !text-xs sm:!h-8"
             >
               <option value="">Sin expediente activo</option>
               {(cases ?? []).map((c) => (
@@ -380,89 +422,93 @@ export function LexiaChat({
               ))}
             </select>
           </div>
-          <div className="col-span-2 flex flex-wrap items-center gap-1.5 sm:ml-auto">
+          <div className="grid grid-cols-2 items-center gap-1.5 sm:ml-auto sm:flex">
             <Button
               type="button"
               size="sm"
               variant={activeAction === "busqueda_oficial" ? "default" : "outline"}
-              className="h-8 flex-1 rounded-lg px-2.5 text-xs sm:flex-initial"
+              className="h-9 rounded-lg px-2.5 text-xs sm:h-8"
               onClick={() =>
                 setActiveAction((prev) =>
                   prev === "busqueda_oficial" ? "normal" : "busqueda_oficial",
                 )
               }
             >
-              <Globe size={13} />
-              <span>Búsqueda Oficial</span>
+              <Globe size={13} className="shrink-0" />
+              <span className="truncate">Búsqueda Oficial</span>
             </Button>
             <Button
               type="button"
               size="sm"
               variant={activeAction === "investigacion_profunda" ? "default" : "outline"}
-              className="h-8 flex-1 rounded-lg px-2.5 text-xs sm:flex-initial"
+              className="h-9 rounded-lg px-2.5 text-xs sm:h-8"
               onClick={() =>
                 setActiveAction((prev) =>
                   prev === "investigacion_profunda" ? "normal" : "investigacion_profunda",
                 )
               }
             >
-              <Sparkles size={13} />
-              <span>Investigación Profunda</span>
+              <Sparkles size={13} className="shrink-0" />
+              <span className="truncate">Inv. Profunda</span>
             </Button>
           </div>
         </div>
       </div>
-      <Conversation className="min-h-0 flex-1">
-        <ConversationContent className="mx-auto w-full max-w-3xl gap-6 p-4 sm:p-6">
-          {messages.length === 0 && (
-            <div className="space-y-5">
-              <div
-                className="lexia-photo-banner p-5 text-left sm:p-6"
-                style={photoSurfaceStyle("palacio", "center 35%")}
-              >
-                <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-kicker">
-                  Palacio de Justicia de Asunción · www.lexiapy.com
-                </p>
-                <h1 className="font-display mt-2 text-2xl font-bold leading-tight text-navy sm:text-3xl">
-                  Análisis normativo verificable, sistema RAG propio y trazabilidad jurídica
-                </h1>
-                <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  Consultas fundamentadas en legislación paraguaya actualizada con verificación en
-                  portales oficiales (BACN, CSJ y Poder Judicial), memoria procesal de expedientes y
-                  supervisión profesional obligatoria.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <span className="chip">BACN · Leyes Paraguayas</span>
-                  <span className="chip">CSJ · Jurisprudencia</span>
-                  <span className="chip">Poder Judicial</span>
-                  <span className="chip">Corpus RAG Híbrido</span>
-                </div>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {SUGGESTED_LEGAL_PROMPTS.map((item) => (
-                  <button
-                    key={item.title}
-                    type="button"
-                    className="card lexia-photo-card flex flex-col justify-between p-4 text-left transition-colors hover:border-link"
-                    style={photoSurfaceStyle("despacho")}
-                    onClick={() => {
-                      setInput(item.prompt);
-                      textarea.current?.focus();
-                    }}
-                  >
-                    <div>
-                      <span className="chip text-[10px]">{item.tag}</span>
-                      <p className="mt-2 text-sm font-bold leading-snug text-navy">{item.title}</p>
-                    </div>
-                    <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-link">
-                      <BookOpen size={12} /> Cargar consulta
-                    </span>
-                  </button>
-                ))}
+      {messages.length === 0 ? (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto w-full max-w-3xl space-y-3 p-3 sm:space-y-4 sm:p-5">
+            <div
+              className="lexia-photo-banner p-4 text-left sm:p-5"
+              style={photoSurfaceStyle("palacio", "center 35%")}
+            >
+              <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-kicker sm:text-[11px]">
+                Palacio de Justicia de Asunción · www.lexiapy.com
+              </p>
+              <h1 className="font-display mt-1.5 text-xl font-bold leading-tight text-navy sm:text-3xl">
+                Análisis normativo verificable, sistema RAG propio y trazabilidad jurídica
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                Consultas fundamentadas en legislación paraguaya actualizada con verificación en
+                portales oficiales (BACN, CSJ y Poder Judicial), memoria procesal de expedientes y
+                supervisión profesional obligatoria.
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                <span className="chip text-[11px]">BACN · Leyes Paraguayas</span>
+                <span className="chip text-[11px]">CSJ · Jurisprudencia</span>
+                <span className="chip text-[11px]">Poder Judicial</span>
+                <span className="chip text-[11px]">Corpus RAG Híbrido</span>
               </div>
             </div>
-          )}
-          {messages.map((m) => (
+            <div className="flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0">
+              {SUGGESTED_LEGAL_PROMPTS.map((item) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  className="card lexia-photo-card flex w-[235px] shrink-0 flex-col justify-between p-3 text-left transition-colors hover:border-link sm:w-auto sm:p-3.5"
+                  style={photoSurfaceStyle("despacho")}
+                  onClick={() => {
+                    setInput(item.prompt);
+                    textarea.current?.focus();
+                  }}
+                >
+                  <div>
+                    <span className="chip text-[10px]">{item.tag}</span>
+                    <p className="mt-1.5 text-xs font-bold leading-snug text-navy sm:text-sm">
+                      {item.title}
+                    </p>
+                  </div>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-link">
+                    <BookOpen size={12} /> Cargar consulta
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <Conversation className="min-h-0 flex-1">
+          <ConversationContent className="mx-auto w-full max-w-3xl gap-6 p-4 sm:p-6">
+            {messages.map((m) => (
             <Message key={m.id} from={m.role}>
               <MessageContent
                 className={
@@ -527,14 +573,15 @@ export function LexiaChat({
                 </MessageAction>
               )}
             </Message>
-          ))}
-          {status === "submitted" && (
-            <Shimmer className="text-sm">Investigando legislación paraguaya…</Shimmer>
-          )}
-        </ConversationContent>
-        <ConversationScrollButton />
-      </Conversation>
-      <div className="mx-auto w-full max-w-3xl px-4 pb-4 sm:px-6">
+            ))}
+            {status === "submitted" && (
+              <Shimmer className="text-sm">Investigando legislación paraguaya…</Shimmer>
+            )}
+          </ConversationContent>
+          <ConversationScrollButton />
+        </Conversation>
+      )}
+      <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pb-3 pt-1 sm:px-6 sm:pb-4">
         {error && (
           <p role="alert" className="mb-2 text-sm text-destructive">
             {error}

@@ -123,22 +123,22 @@ export function SiteHeader() {
         <Button
           variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="h-10 w-10 shrink-0 lg:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
         >
           {open ? <X /> : <Menu />}
         </Button>
-        <Link to="/" className="flex shrink-0 items-center gap-2">
+        <Link to="/" className="flex shrink-0 items-center gap-2 lg:hidden">
           <img
             src={emblem}
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8 rounded-md ring-1 ring-silver/40 lg:hidden"
+            className="h-8 w-8 rounded-md ring-1 ring-silver/40"
           />
-          <span className="font-display whitespace-nowrap text-base font-bold text-navy xl:text-lg">
+          <span className="font-display whitespace-nowrap text-base font-bold text-navy">
             LEX IA PY
           </span>
         </Link>
@@ -161,7 +161,7 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="lexia-theme-toggle" role="group" aria-label="Modo visual">
             {themeOptions.map((opt) => {
               const Icon = opt.icon;
@@ -187,6 +187,7 @@ export function SiteHeader() {
             <Button
               variant="ghost"
               size="icon"
+              className="h-9 w-9 shrink-0"
               title="Cerrar sesión"
               aria-label="Cerrar sesión"
               onClick={async () => {
@@ -199,12 +200,31 @@ export function SiteHeader() {
               <LogOut />
             </Button>
           ) : (
-            <Button asChild size="sm" variant="outline">
+            <Button asChild size="sm" variant="outline" className="h-9 shrink-0 px-3">
               <Link to="/auth">Ingresar</Link>
             </Button>
           )}
         </div>
       </header>
+      <nav
+        aria-label="Acceso rápido a módulos"
+        className="lexia-mobile-tabs md:hidden"
+      >
+        {WORKSPACE_TABS.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <Link
+              key={tab.to}
+              to={tab.to}
+              className="lexia-tab shrink-0"
+              activeProps={{ className: "active" }}
+            >
+              <Icon size={13} className="shrink-0" />
+              <span>{tab.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
       {open && (
         <Button
           className="lexia-menu-overlay"

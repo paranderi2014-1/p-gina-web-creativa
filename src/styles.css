@@ -411,17 +411,17 @@
   .lexia-photo-banner::after {
     background: linear-gradient(
       110deg,
-      rgba(255, 255, 255, 0.9) 0%,
-      rgba(247, 248, 250, 0.8) 54%,
-      rgba(247, 248, 250, 0.56) 100%
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(247, 248, 250, 0.88) 56%,
+      rgba(247, 248, 250, 0.72) 100%
     );
   }
   .dark .lexia-photo-banner::after {
     background: linear-gradient(
       110deg,
-      rgba(8, 18, 33, 0.88) 0%,
-      rgba(12, 27, 49, 0.76) 54%,
-      rgba(18, 38, 68, 0.54) 100%
+      rgba(8, 18, 33, 0.9) 0%,
+      rgba(12, 27, 49, 0.8) 56%,
+      rgba(18, 38, 68, 0.62) 100%
     );
   }
 
@@ -432,9 +432,9 @@
   .lexia-photo-card::after {
     background: linear-gradient(
       158deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(247, 248, 250, 0.88) 54%,
-      rgba(255, 255, 255, 0.93) 100%
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(247, 248, 250, 0.91) 54%,
+      rgba(255, 255, 255, 0.95) 100%
     );
   }
   .lexia-photo-card:hover::before {
@@ -607,7 +607,12 @@
 
 /* Platform shell adapted from the supplied autonomous preview. */
 .lexia-layout {
-  padding-top: 64px;
+  padding-top: 108px;
+}
+@media (min-width: 768px) {
+  .lexia-layout {
+    padding-top: 64px;
+  }
 }
 .lexia-topbar {
   height: 64px;
@@ -621,6 +626,31 @@
   background: color-mix(in oklab, var(--card) 92%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
+}
+.lexia-mobile-tabs {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in oklab, var(--card) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.lexia-mobile-tabs::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .lexia-mobile-tabs {
+    display: none;
+  }
 }
 .lexia-sidebar {
   position: fixed;
@@ -671,7 +701,7 @@
 }
 .lexia-menu-overlay {
   position: fixed;
-  inset: 64px 0 0;
+  inset: 0;
   height: auto;
   width: 100%;
   z-index: 46;
@@ -770,22 +800,21 @@
 }
 @media (max-width: 640px) {
   .lexia-topbar {
-    gap: 8px;
+    gap: 6px;
     padding: 0 10px;
   }
   .lexia-theme-btn {
-    height: 26px;
-    padding: 0 6px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0 7px;
   }
   .lexia-chat {
-    min-height: calc(100dvh - 108px);
-    height: auto;
+    height: calc(100dvh - 128px);
+    min-height: 460px;
   }
-  .lexia-chat h1 {
-    font-size: 26px;
-  }
-  .lexia-chat h2 span {
-    display: block;
+  .lexia-composer textarea {
+    min-height: 52px;
+    padding: 10px 12px;
   }
   .thread-workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -795,7 +824,8 @@
     overflow-y: auto;
   }
   .thread-workspace .lexia-chat {
-    height: 680px;
+    height: calc(100dvh - 160px);
+    min-height: 460px;
   }
   .kpi {
     font-size: 26px;
