@@ -1,5 +1,7 @@
 import { OFFICIAL_DOMAINS, isOfficialUrl, legalInstructions } from "./lexia-chat";
 import { publishedLegalContext } from "./lexia-library.server";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "../integrations/supabase/types";
 
 import {
   connectLive,
@@ -49,15 +51,59 @@ export function getLiveConfig(): LiveConfig {
  return { ...liveSettings, openingInstructions: "Saludá en español: Soy Lexia, de LEX IA PY. ¿Qué consulta jurídica paraguaya necesitás investigar? Recordá brevemente que requiere revisión profesional." };
 }
 
-export function validateLiveUpgrade(request: Request, options: { allowMissingOrigin?: boolean } = {}): Response | null {
+export const LIVE_VOICE_PROTOCOL = "lexia.live.v1";
+
+export function validateLiveUpgrade(request: Request): Response | null {
   const origin = request.headers.get("origin");
-  if (origin === null ? !options.allowMissingOrigin : origin !== new URL(request.url).origin) {
+  if (!origin || origin !== new URL(request.url).origin) {
     return new Response("Voice connection origin rejected", { status: 403 });
   }
   if (request.method !== "GET" || request.headers.get("upgrade")?.toLowerCase() !== "websocket") {
     return new Response("WebSocket required", { status: 426 });
   }
   return null;
+}
+
+export async function authenticateLiveUpgrade(
+  request: Request,
+): Promise<{ userId: string; negotiatedProtocol?: string } | Response> {
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) return new Response("Voice auth unavailable", { status: 503 });
+
+  const authHeader = request.headers.get("authorization");
+  const protocols = (request.headers.get("sec-websocket-protocol") ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  let token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  if (!token) {
+    const bearerProtocol = protocols.find((item) => item.startsWith("bearer."));
+    if (bearerProtocol) token = bearerProtocol.slice("bearer.".length).trim();
+  }
+  if (!token || token.split(".").length !== 3) {
+    return new Response("Authentication required", { status: 401 });
+  }
+
+  const supabase = createClient<Database>(url, key, {
+    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
+    global: {
+      headers: { Authorization: `Bearer ${token}` },
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        headers.set("apikey", key);
+        if (headers.get("authorization") === `Bearer ${key}`) headers.delete("authorization");
+        return fetch(input, { ...init, headers });
+      },
+    },
+  });
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user) {
+    return new Response("Invalid authentication token", { status: 401 });
+  }
+  return protocols.includes(LIVE_VOICE_PROTOCOL)
+    ? { userId: data.user.id, negotiatedProtocol: LIVE_VOICE_PROTOCOL }
+    : { userId: data.user.id };
 }
 
 function workerSocket(socket: WorkerSocket): LiveSocket {
@@ -73,16 +119,24 @@ function workerSocket(socket: WorkerSocket): LiveSocket {
   };
 }
 
-export function handleLiveRequest(request: Request): Response {
+export async function handleLiveRequest(request: Request): Promise<Response> {
   const waitUntil = (request as Request & Partial<LiveExecutionContext>).waitUntil;
   if (!waitUntil) return new Response("Live runtime unavailable", { status: 503 });
   const config = getLiveConfig();
   const rejected = validateLiveUpgrade(request);
   if (rejected) return rejected;
+  const auth = await authenticateLiveUpgrade(request);
+  if (auth instanceof Response) return auth;
   const pair = new WebSocketPair();
   pair[1].accept();
   bindLiveConnection(workerSocket(pair[1]), config, { waitUntil });
-  const response: ResponseInit & { webSocket: WebSocket } = { status: 101, webSocket: pair[0] };
+  const response: ResponseInit & { webSocket: WebSocket } = {
+    status: 101,
+    webSocket: pair[0],
+    ...(auth.negotiatedProtocol
+      ? { headers: { "Sec-WebSocket-Protocol": auth.negotiatedProtocol } }
+      : {}),
+  };
   return new Response(null, response);
 }
 

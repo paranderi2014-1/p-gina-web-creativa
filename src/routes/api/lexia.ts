@@ -95,7 +95,8 @@ export const Route = createFileRoute("/api/lexia")({
           content: textOf(m.parts),
         }));
         input.push({ role: "user", content: question });
-        const { error: saveError } = await db
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { error: saveError } = await supabaseAdmin
           .from("lexia_messages")
           .insert({ thread_id: threadId, role: "user", parts: [{ type: "text", text: question }] });
         if (saveError)
@@ -271,7 +272,7 @@ export const Route = createFileRoute("/api/lexia")({
                   title,
                 })),
               ]);
-              const { data: saved, error } = await db
+              const { data: saved, error } = await supabaseAdmin
                 .from("lexia_messages")
                 .insert({ thread_id: threadId, role: "assistant", parts })
                 .select("id")

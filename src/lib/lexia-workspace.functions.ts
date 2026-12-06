@@ -218,18 +218,14 @@ export const hybridSearchPublic = createServerFn({ method: "POST" })
   .inputValidator((v: unknown) => hybridSearchSchema.parse(v))
   .handler(async ({ data }) => {
     const { publicLegalClient } = await import("./lexia-library.server");
-    const { embedLegalText } = await import("./lexia-embeddings.server");
     const db = publicLegalClient();
 
-    const [libRes, queryVec] = await Promise.all([
-      db
-        .from("legal_library")
-        .select("id,title,subject,hierarchy,vigencia,reference,official_url,content,embedding,reviewed_at")
-        .eq("published", true)
-        .order("reviewed_at", { ascending: false })
-        .limit(80),
-      data.query ? embedLegalText(data.query) : Promise.resolve(null),
-    ]);
+    const libRes = await db
+      .from("legal_library")
+      .select("id,title,subject,hierarchy,vigencia,reference,official_url,content,reviewed_at")
+      .eq("published", true)
+      .order("reviewed_at", { ascending: false })
+      .limit(80);
 
     const corpusRows = (libRes.data ?? []).map((r) => ({
       id: r.id,
@@ -241,11 +237,11 @@ export const hybridSearchPublic = createServerFn({ method: "POST" })
       reference: r.reference,
       officialUrl: r.official_url,
       content: r.content,
-      embedding: r.embedding,
+      embedding: null,
       updatedAt: r.reviewed_at,
     }));
 
-    const hits = rankCorpusRows(corpusRows, data.query, queryVec, data);
+    const hits = rankCorpusRows(corpusRows, data.query, null, data);
 
     let officialCsj: {
       rows: Array<{
@@ -288,7 +284,7 @@ export const hybridSearchPublic = createServerFn({ method: "POST" })
 
     return {
       hits,
-      vectorizedQuery: queryVec !== null,
+      vectorizedQuery: false,
       officialCsj,
       portals: buildOfficialSearchLinks(data.query),
       checkedAt: new Date().toISOString(),

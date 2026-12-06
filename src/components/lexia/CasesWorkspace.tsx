@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
   CalendarClock,
   CheckSquare,
+  Download,
   ExternalLink,
   FileText,
   FileUp,
@@ -15,6 +16,7 @@ import {
   Search,
   Square,
   Trash2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -70,6 +72,26 @@ export function CasesWorkspace() {
   const [statusFilter, setStatusFilter] = useState("Todos");
   const [form, setForm] = useState(EMPTY_CASE);
   const [entryForm, setEntryForm] = useState(EMPTY_ENTRY);
+  const [previewFile, setPreviewFile] = useState<{
+    name: string;
+    url: string;
+    mimeType: string;
+    text?: string;
+  } | null>(null);
+  const [loadingFile, setLoadingFile] = useState(false);
+
+  useEffect(() => {
+    if (!user && previewFile) {
+      URL.revokeObjectURL(previewFile.url);
+      setPreviewFile(null);
+    }
+  }, [user, previewFile]);
+
+  useEffect(() => {
+    return () => {
+      if (previewFile) URL.revokeObjectURL(previewFile.url);
+    };
+  }, [previewFile]);
   const [savingCase, setSavingCase] = useState(false);
   const [savingEntry, setSavingEntry] = useState(false);
   const [uploadingFile, setUploadingFile] = useState(false);
@@ -204,12 +226,27 @@ export function CasesWorkspace() {
   };
 
   const openPrivateFile = async (filePath: string) => {
-    const { data, error } = await supabase.storage.from("case-files").createSignedUrl(filePath, 120);
-    if (error || !data?.signedUrl) {
-      toast.error("No se pudo abrir el archivo adjunto.");
-      return;
+    if (!user) return;
+    setLoadingFile(true);
+    try {
+      const { data: blob, error } = await supabase.storage.from("case-files").download(filePath);
+      if (error || !blob) {
+        toast.error("No se pudo abrir el archivo adjunto.");
+        return;
+      }
+      const fileName = filePath.split("/").pop()?.replace(/^\d+-/, "") || "documento";
+      const url = URL.createObjectURL(blob);
+      const mimeType = blob.type || "application/octet-stream";
+      const text = mimeType.startsWith("text/") ? await blob.text() : undefined;
+      setPreviewFile((previous) => {
+        if (previous) URL.revokeObjectURL(previous.url);
+        return text !== undefined
+          ? { name: fileName, url, mimeType, text }
+          : { name: fileName, url, mimeType };
+      });
+    } finally {
+      setLoadingFile(false);
     }
-    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -696,10 +733,11 @@ export function CasesWorkspace() {
                             {entry.file_path && (
                               <button
                                 type="button"
+                                disabled={loadingFile}
                                 onClick={() => void openPrivateFile(entry.file_path!)}
                                 className="mt-1 inline-flex items-center gap-1 font-semibold text-link underline"
                               >
-                                Abrir archivo adjunto <ExternalLink size={12} />
+                                {loadingFile ? "Cargando archivo…" : "Ver archivo adjunto"} <FileText size={12} />
                               </button>
                             )}
                           </div>
@@ -724,6 +762,61 @@ export function CasesWorkspace() {
                     ))
                   )}
                 </div>
+                {previewFile && (
+                  <div
+                    className="space-y-3 rounded-xl border border-link/40 bg-card p-4"
+                    role="region"
+                    aria-label="Visor privado de documento"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
+                      <p className="truncate text-xs font-bold">{previewFile.name}</p>
+                      <div className="flex items-center gap-1.5">
+                        <a
+                          href={previewFile.url}
+                          download={previewFile.name}
+                          className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-semibold hover:bg-muted"
+                        >
+                          <Download size={13} /> Descargar
+                        </a>
+                        <Button
+                          type="button"
+                          size="icon-sm"
+                          variant="ghost"
+                          aria-label="Cerrar visor"
+                          onClick={() => {
+                            URL.revokeObjectURL(previewFile.url);
+                            setPreviewFile(null);
+                          }}
+                        >
+                          <X size={14} />
+                        </Button>
+                      </div>
+                    </div>
+                    {previewFile.mimeType.startsWith("image/") ? (
+                      <img
+                        src={previewFile.url}
+                        alt={previewFile.name}
+                        className="max-h-[480px] w-full rounded-lg object-contain"
+                      />
+                    ) : previewFile.mimeType === "application/pdf" ? (
+                      <iframe
+                        src={previewFile.url}
+                        title={previewFile.name}
+                        className="h-[480px] w-full rounded-lg border"
+                      />
+                    ) : previewFile.text !== undefined ? (
+                      <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap rounded-lg bg-muted/50 p-3 text-xs">
+                        {previewFile.text}
+                      </pre>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">
+                        Este formato no tiene vista previa directa. Usá el botón Descargar para
+                        abrirlo en tu dispositivo; el acceso se revoca inmediatamente al cerrar
+                        sesión.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             )}
           </div>

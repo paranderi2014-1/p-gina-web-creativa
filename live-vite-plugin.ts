@@ -65,7 +65,13 @@ export function liveVoiceDev(): Plugin {
     configureServer(server) {
       const httpServer = server.httpServer;
       if (!httpServer) throw new Error("Live voice preview requires Vite's HTTP server");
-      const sockets = new WebSocketServer({ noServer: true, maxPayload: 2 * 1024 * 1024 });
+      const sockets = new WebSocketServer({
+        noServer: true,
+        maxPayload: 2 * 1024 * 1024,
+        handleProtocols(protocols) {
+          return protocols.has("lexia.live.v1") ? "lexia.live.v1" : false;
+        },
+      });
       let disposed = false;
       const upgrade = (request: IncomingMessage, socket: Duplex, head: Buffer) => {
         if (request.url?.split("?", 1)[0] !== "/api/live") return;
@@ -78,8 +84,11 @@ export function liveVoiceDev(): Plugin {
               "/src/lib/live-relay.server.ts",
             )) as typeof import("./src/lib/live-relay.server");
             const config = relay.getLiveConfig();
-            const rejection = relay.validateLiveUpgrade(upgradeRequest(request), { allowMissingOrigin: true });
+            const req = upgradeRequest(request);
+            const rejection = relay.validateLiveUpgrade(req);
             if (rejection) return rejectUpgrade(socket, rejection.status);
+            const auth = await relay.authenticateLiveUpgrade(req);
+            if (auth instanceof Response) return rejectUpgrade(socket, auth.status);
             if (socket.destroyed) return;
             sockets.handleUpgrade(request, socket, head, (connection) => {
               const browser = liveSocket(connection);
