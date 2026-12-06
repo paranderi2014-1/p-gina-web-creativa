@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { AssistantMode, ReasoningLevel } from "@/lib/lexia-workspace";
+import { useLexiaAuth } from "./AuthProvider";
 
 interface WorkspacePrefs {
   reasoningLevel: ReasoningLevel;
@@ -32,6 +33,7 @@ const WorkspaceContext = createContext<WorkspaceContextValue>({
 });
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
+  const { user, ready } = useLexiaAuth();
   const [prefs, setPrefs] = useState<WorkspacePrefs>(DEFAULT_PREFS);
 
   useEffect(() => {
@@ -86,6 +88,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     (activeCaseId: string) => persist((p) => ({ ...p, activeCaseId })),
     [persist],
   );
+
+  useEffect(() => {
+    if (ready && !user) {
+      persist((p) => (p.activeCaseId ? { ...p, activeCaseId: "" } : p));
+    }
+  }, [ready, user, persist]);
 
   return (
     <WorkspaceContext.Provider

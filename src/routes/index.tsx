@@ -54,27 +54,27 @@ function Inicio() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
-              to: "/asistente",
-              label: "Consultar a Lexia",
-              description: "Investigación jurídica y fuentes oficiales",
+              to: "/busqueda",
+              label: "Búsqueda y RAG",
+              description: "Búsqueda híbrida, corpus propio y contraste CSJ",
               photo: "biblioteca" as PhotoKey,
             },
             {
-              to: "/documentos",
-              label: "Documentos LEX IA",
-              description: "Contratos, notas y escritos guiados",
+              to: "/redaccion",
+              label: "Redacción jurídica",
+              description: "Escritos forenses con exportación Word y PDF",
               photo: "despacho" as PhotoKey,
             },
             {
-              to: "/jurisprudencia",
-              label: "Legislación LEX IA",
-              description: "Normas y jurisprudencia paraguayas",
+              to: "/expedientes",
+              label: "Expedientes LEX IA",
+              description: "Causas, plazos, partes, pruebas y archivos",
               photo: "justicia" as PhotoKey,
             },
             {
-              to: "/calculadoras",
-              label: "Calculadoras LEX IA",
-              description: "Honorarios, liquidación e intereses",
+              to: "/modelos",
+              label: "Modelos y auditoría",
+              description: "Niveles de razonamiento y trazabilidad",
               photo: "recepcion" as PhotoKey,
             },
           ].map((item) => (
@@ -175,10 +175,10 @@ function Inicio() {
           ))}
         </div>
         <p className="mt-5 border-l-2 border-gold pl-4 text-xs leading-relaxed text-muted-foreground">
-          Las demostraciones anteriores se conservan. La base de 8 fallos es ilustrativa, no una
-          base real de +3.000 fallos. El monitoreo CSJ de 3 consultas diarias sigue siendo
-          demostrativo; no hay conexión automática ni credenciales CSJ almacenadas. Voz, firma,
-          Marketplace y API requieren sus servicios externos.
+          Asistente Lexia, Búsqueda Híbrida RAG, Redacción con exportación Word/PDF, Jurisprudencia
+          CSJ en vivo y Expedientes privados están conectados a servicios reales. El monitoreo
+          automático de expedientes en la CSJ sin credenciales, la firma digital cualificada (Ley
+          6822/2021) y el Marketplace requieren integración externa adicional.
         </p>
       </section>
     </>

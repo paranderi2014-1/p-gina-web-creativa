@@ -35,6 +35,7 @@ use the editor.
 - Legal/calculation rules (honorarios, liquidación, intereses, multas, predicción, anonimización) live as pure functions in `src/lib/lexia-calc.ts` with tests in `lexia-calc.test.ts`; demos only render them, so rules change in one place.
 - Site content (modules, official sources, demo fallos/documentos, FAQ) lives in `src/lib/lexia-data.ts`; pages read from it instead of hardcoding copy.
 - The CRM demo stores added clients only in the visitor's browser; account-backed persistence is reserved for private AI conversations.
+- Core workspace modules (`/asistente`, `/busqueda`, `/redaccion`, `/expedientes`, `/modelos`) share reasoning/mode/subject/case preferences via `WorkspaceProvider`, store user-owned RAG documents, drafts, cases, and audit logs behind Supabase RLS, and stream AI chat/drafting through `/api/lexia` and `/api/lexia-draft` while exporting Word/PDF client-side in `src/lib/lexia-export.ts`.
 - AI conversations are account-owned threads on dedicated URLs; persist messages once after successful streaming and enforce ownership with RLS and endpoint authentication so histories cannot cross accounts.
 - The chat uses AI Elements primitives and the Gateway Responses surface with domain-restricted official research; raw streaming stays in a server route while history operations use authenticated server functions.
 - Additional service inventory is centralized in `src/lib/lexia-services.ts` with separate leaf routes; preserve existing demos and explicitly distinguish inactive external services from connected capabilities.

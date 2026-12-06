@@ -347,8 +347,8 @@ export function LexiaChat({
           </div>
         </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-2.5">
-          <div className="flex min-w-[160px] flex-1 items-center gap-1.5 sm:max-w-[220px]">
+        <div className="mt-2 grid grid-cols-2 items-center gap-1.5 border-t border-border/60 pt-2 sm:flex sm:flex-wrap sm:gap-2">
+          <div className="flex min-w-0 items-center gap-1.5 sm:w-[210px]">
             <Scale size={13} className="shrink-0 text-link" />
             <select
               aria-label="Materia o fuero"
@@ -363,7 +363,7 @@ export function LexiaChat({
               ))}
             </select>
           </div>
-          <div className="flex min-w-[170px] flex-1 items-center gap-1.5 sm:max-w-[240px]">
+          <div className="flex min-w-0 items-center gap-1.5 sm:w-[230px]">
             <Folder size={13} className="shrink-0 text-link" />
             <select
               aria-label="Expediente vinculado"
@@ -380,12 +380,12 @@ export function LexiaChat({
               ))}
             </select>
           </div>
-          <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          <div className="col-span-2 flex flex-wrap items-center gap-1.5 sm:ml-auto">
             <Button
               type="button"
               size="sm"
               variant={activeAction === "busqueda_oficial" ? "default" : "outline"}
-              className="h-8 rounded-lg px-2.5 text-xs"
+              className="h-8 flex-1 rounded-lg px-2.5 text-xs sm:flex-initial"
               onClick={() =>
                 setActiveAction((prev) =>
                   prev === "busqueda_oficial" ? "normal" : "busqueda_oficial",
@@ -399,7 +399,7 @@ export function LexiaChat({
               type="button"
               size="sm"
               variant={activeAction === "investigacion_profunda" ? "default" : "outline"}
-              className="h-8 rounded-lg px-2.5 text-xs"
+              className="h-8 flex-1 rounded-lg px-2.5 text-xs sm:flex-initial"
               onClick={() =>
                 setActiveAction((prev) =>
                   prev === "investigacion_profunda" ? "normal" : "investigacion_profunda",

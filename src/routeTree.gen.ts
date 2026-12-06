@@ -15,6 +15,7 @@ import { Route as AcademiaRouteImport } from './routes/academia'
 import { Route as AsistenteRouteImport } from './routes/asistente'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvanzadasRouteImport } from './routes/avanzadas'
+import { Route as BusquedaRouteImport } from './routes/busqueda'
 import { Route as CalculadorasRouteImport } from './routes/calculadoras'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as ContratosRouteImport } from './routes/contratos'
@@ -25,8 +26,10 @@ import { Route as GestionRouteImport } from './routes/gestion'
 import { Route as JurisprudenciaRouteImport } from './routes/jurisprudencia'
 import { Route as LexiaLiveRouteImport } from './routes/lexia-live'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as ModelosRouteImport } from './routes/modelos'
 import { Route as ModulosRouteImport } from './routes/modulos'
 import { Route as PreciosRouteImport } from './routes/precios'
+import { Route as RedaccionRouteImport } from './routes/redaccion'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VigilanciaRouteImport } from './routes/vigilancia'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -62,6 +65,11 @@ const AuthRoute = AuthRouteImport.update({
 const AvanzadasRoute = AvanzadasRouteImport.update({
   id: '/avanzadas',
   path: '/avanzadas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusquedaRoute = BusquedaRouteImport.update({
+  id: '/busqueda',
+  path: '/busqueda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculadorasRoute = CalculadorasRouteImport.update({
@@ -114,6 +122,11 @@ const MarketplaceRoute = MarketplaceRouteImport.update({
   path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ModelosRoute = ModelosRouteImport.update({
+  id: '/modelos',
+  path: '/modelos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ModulosRoute = ModulosRouteImport.update({
   id: '/modulos',
   path: '/modulos',
@@ -122,6 +135,11 @@ const ModulosRoute = ModulosRouteImport.update({
 const PreciosRoute = PreciosRouteImport.update({
   id: '/precios',
   path: '/precios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedaccionRoute = RedaccionRouteImport.update({
+  id: '/redaccion',
+  path: '/redaccion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -167,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/asistente': typeof AsistenteRouteWithChildren
   '/auth': typeof AuthRoute
   '/avanzadas': typeof AvanzadasRoute
+  '/busqueda': typeof BusquedaRoute
   '/calculadoras': typeof CalculadorasRoute
   '/contacto': typeof ContactoRoute
   '/contratos': typeof ContratosRoute
@@ -177,8 +196,10 @@ export interface FileRoutesByFullPath {
   '/jurisprudencia': typeof JurisprudenciaRoute
   '/lexia-live': typeof LexiaLiveRoute
   '/marketplace': typeof MarketplaceRoute
+  '/modelos': typeof ModelosRoute
   '/modulos': typeof ModulosRoute
   '/precios': typeof PreciosRoute
+  '/redaccion': typeof RedaccionRoute
   '/reset-password': typeof ResetPasswordRoute
   '/vigilancia': typeof VigilanciaRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -192,6 +213,7 @@ export interface FileRoutesByTo {
   '/academia': typeof AcademiaRoute
   '/auth': typeof AuthRoute
   '/avanzadas': typeof AvanzadasRoute
+  '/busqueda': typeof BusquedaRoute
   '/calculadoras': typeof CalculadorasRoute
   '/contacto': typeof ContactoRoute
   '/contratos': typeof ContratosRoute
@@ -202,8 +224,10 @@ export interface FileRoutesByTo {
   '/jurisprudencia': typeof JurisprudenciaRoute
   '/lexia-live': typeof LexiaLiveRoute
   '/marketplace': typeof MarketplaceRoute
+  '/modelos': typeof ModelosRoute
   '/modulos': typeof ModulosRoute
   '/precios': typeof PreciosRoute
+  '/redaccion': typeof RedaccionRoute
   '/reset-password': typeof ResetPasswordRoute
   '/vigilancia': typeof VigilanciaRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -220,6 +244,7 @@ export interface FileRoutesById {
   '/asistente': typeof AsistenteRouteWithChildren
   '/auth': typeof AuthRoute
   '/avanzadas': typeof AvanzadasRoute
+  '/busqueda': typeof BusquedaRoute
   '/calculadoras': typeof CalculadorasRoute
   '/contacto': typeof ContactoRoute
   '/contratos': typeof ContratosRoute
@@ -230,8 +255,10 @@ export interface FileRoutesById {
   '/jurisprudencia': typeof JurisprudenciaRoute
   '/lexia-live': typeof LexiaLiveRoute
   '/marketplace': typeof MarketplaceRoute
+  '/modelos': typeof ModelosRoute
   '/modulos': typeof ModulosRoute
   '/precios': typeof PreciosRoute
+  '/redaccion': typeof RedaccionRoute
   '/reset-password': typeof ResetPasswordRoute
   '/vigilancia': typeof VigilanciaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -248,6 +275,7 @@ export interface FileRouteTypes {
     | '/asistente'
     | '/auth'
     | '/avanzadas'
+    | '/busqueda'
     | '/calculadoras'
     | '/contacto'
     | '/contratos'
@@ -258,8 +286,10 @@ export interface FileRouteTypes {
     | '/jurisprudencia'
     | '/lexia-live'
     | '/marketplace'
+    | '/modelos'
     | '/modulos'
     | '/precios'
+    | '/redaccion'
     | '/reset-password'
     | '/vigilancia'
     | '/admin'
@@ -273,6 +303,7 @@ export interface FileRouteTypes {
     | '/academia'
     | '/auth'
     | '/avanzadas'
+    | '/busqueda'
     | '/calculadoras'
     | '/contacto'
     | '/contratos'
@@ -283,8 +314,10 @@ export interface FileRouteTypes {
     | '/jurisprudencia'
     | '/lexia-live'
     | '/marketplace'
+    | '/modelos'
     | '/modulos'
     | '/precios'
+    | '/redaccion'
     | '/reset-password'
     | '/vigilancia'
     | '/admin'
@@ -300,6 +333,7 @@ export interface FileRouteTypes {
     | '/asistente'
     | '/auth'
     | '/avanzadas'
+    | '/busqueda'
     | '/calculadoras'
     | '/contacto'
     | '/contratos'
@@ -310,8 +344,10 @@ export interface FileRouteTypes {
     | '/jurisprudencia'
     | '/lexia-live'
     | '/marketplace'
+    | '/modelos'
     | '/modulos'
     | '/precios'
+    | '/redaccion'
     | '/reset-password'
     | '/vigilancia'
     | '/_authenticated/admin'
@@ -328,6 +364,7 @@ export interface RootRouteChildren {
   AsistenteRoute: typeof AsistenteRouteWithChildren
   AuthRoute: typeof AuthRoute
   AvanzadasRoute: typeof AvanzadasRoute
+  BusquedaRoute: typeof BusquedaRoute
   CalculadorasRoute: typeof CalculadorasRoute
   ContactoRoute: typeof ContactoRoute
   ContratosRoute: typeof ContratosRoute
@@ -338,8 +375,10 @@ export interface RootRouteChildren {
   JurisprudenciaRoute: typeof JurisprudenciaRoute
   LexiaLiveRoute: typeof LexiaLiveRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  ModelosRoute: typeof ModelosRoute
   ModulosRoute: typeof ModulosRoute
   PreciosRoute: typeof PreciosRoute
+  RedaccionRoute: typeof RedaccionRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VigilanciaRoute: typeof VigilanciaRoute
   ApiLexiaRoute: typeof ApiLexiaRoute
@@ -388,6 +427,13 @@ declare module '@tanstack/react-router' {
       path: '/avanzadas'
       fullPath: '/avanzadas'
       preLoaderRoute: typeof AvanzadasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/busqueda': {
+      id: '/busqueda'
+      path: '/busqueda'
+      fullPath: '/busqueda'
+      preLoaderRoute: typeof BusquedaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculadoras': {
@@ -460,6 +506,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/modelos': {
+      id: '/modelos'
+      path: '/modelos'
+      fullPath: '/modelos'
+      preLoaderRoute: typeof ModelosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/modulos': {
       id: '/modulos'
       path: '/modulos'
@@ -472,6 +525,13 @@ declare module '@tanstack/react-router' {
       path: '/precios'
       fullPath: '/precios'
       preLoaderRoute: typeof PreciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redaccion': {
+      id: '/redaccion'
+      path: '/redaccion'
+      fullPath: '/redaccion'
+      preLoaderRoute: typeof RedaccionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -558,6 +618,7 @@ const rootRouteChildren: RootRouteChildren = {
   AsistenteRoute: AsistenteRouteWithChildren,
   AuthRoute: AuthRoute,
   AvanzadasRoute: AvanzadasRoute,
+  BusquedaRoute: BusquedaRoute,
   CalculadorasRoute: CalculadorasRoute,
   ContactoRoute: ContactoRoute,
   ContratosRoute: ContratosRoute,
@@ -568,8 +629,10 @@ const rootRouteChildren: RootRouteChildren = {
   JurisprudenciaRoute: JurisprudenciaRoute,
   LexiaLiveRoute: LexiaLiveRoute,
   MarketplaceRoute: MarketplaceRoute,
+  ModelosRoute: ModelosRoute,
   ModulosRoute: ModulosRoute,
   PreciosRoute: PreciosRoute,
+  RedaccionRoute: RedaccionRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VigilanciaRoute: VigilanciaRoute,
   ApiLexiaRoute: ApiLexiaRoute,

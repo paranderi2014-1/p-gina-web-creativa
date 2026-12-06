@@ -16,6 +16,7 @@ import { SiteFooter } from "../components/lexia/SiteFooter";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/components/lexia/AuthProvider";
 import { ThemeProvider } from "@/components/lexia/ThemeProvider";
+import { WorkspaceProvider } from "@/components/lexia/WorkspaceContext";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -146,14 +147,16 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <ThemeProvider>
         <AuthProvider>
-          <div className="lexia-layout min-h-screen bg-background">
-            <SiteHeader />
-            <main className="lexia-main mx-auto max-w-7xl px-4 sm:px-6">
-              <Outlet />
-            </main>
-            <SiteFooter />
-          </div>
-          <Toaster />
+          <WorkspaceProvider>
+            <div className="lexia-layout min-h-screen bg-background">
+              <SiteHeader />
+              <main className="lexia-main mx-auto max-w-7xl px-4 sm:px-6">
+                <Outlet />
+              </main>
+              <SiteFooter />
+            </div>
+            <Toaster />
+          </WorkspaceProvider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

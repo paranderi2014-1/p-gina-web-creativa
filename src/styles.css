@@ -68,6 +68,7 @@
   --color-silver: var(--silver);
   --color-silver-light: var(--silver-light);
   --color-silver-dark: var(--silver-dark);
+  --color-electric: var(--electric);
   --color-kicker: var(--kicker);
   --color-success: var(--success);
   --color-tint-blue: var(--tint-blue);
@@ -96,6 +97,7 @@
   --navy: #081221;
   --navy-foreground: #ffffff;
   --link: #122644;
+  --electric: #1d4ed8;
   /* Legacy accent aliases strictly mapped to cool chrome silver (zero gold/cream) */
   --gold: #c0c0c0;
   --gold-soft: #d5d9e0;
@@ -164,7 +166,8 @@
   --gold-soft: #8a9099;
   --gold-foreground: #081221;
   --kicker: #c0c0c0;
-  --link: #e5e7eb;
+  --link: #60a5fa;
+  --electric: #3b82f6;
   --success: #52c49c;
   --tint-blue: rgba(27, 54, 96, 0.55);
   --tint-green: rgba(22, 101, 77, 0.36);
@@ -181,8 +184,8 @@
   --card-foreground: #f7f8fa;
   --popover: #0c1b31;
   --popover-foreground: #f7f8fa;
-  --primary: #e5e7eb;
-  --primary-foreground: #081221;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
   --secondary: #122644;
   --secondary-foreground: #f7f8fa;
   --muted: #122644;
@@ -193,7 +196,7 @@
   --destructive-foreground: #081221;
   --border: rgba(192, 192, 192, 0.24);
   --input: rgba(192, 192, 192, 0.28);
-  --ring: #c0c0c0;
+  --ring: #3b82f6;
 }
 
 @layer base {
@@ -435,7 +438,7 @@
     );
   }
   .lexia-photo-card:hover::before {
-    transform: scale(1.03);
+    filter: brightness(1.04);
   }
   .lexia-photo-card:hover::after {
     background: linear-gradient(
@@ -566,8 +569,39 @@
     box-shadow: 0 2px 6px rgba(8, 18, 33, 0.2);
   }
   .dark .lexia-theme-btn[data-active="true"] {
-    background: var(--chrome-gradient);
-    color: #081221;
+    background: var(--electric);
+    color: #ffffff;
+  }
+  .lexia-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-muted-foreground);
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+    border: 1px solid transparent;
+  }
+  .lexia-tab:hover {
+    color: var(--color-foreground);
+    background: var(--color-muted);
+  }
+  .lexia-tab.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: color-mix(in oklab, var(--silver) 45%, transparent);
+  }
+  .dark .lexia-tab.active {
+    background: color-mix(in oklab, var(--electric) 22%, #0c1b31);
+    color: #ffffff;
+    border-color: color-mix(in oklab, var(--electric) 65%, transparent);
   }
 }
 
@@ -744,8 +778,8 @@
     padding: 0 6px;
   }
   .lexia-chat {
-    min-height: 490px;
-    height: calc(100dvh - 108px);
+    min-height: calc(100dvh - 108px);
+    height: auto;
   }
   .lexia-chat h1 {
     font-size: 26px;
